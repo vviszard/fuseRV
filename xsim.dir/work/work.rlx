@@ -10,4 +10,6 @@ D:/rv32i/rv32i_project/rtl/imem.sv,1795867905,systemVerilog,,D:/rv32i/rv32i_proj
 D:/rv32i/rv32i_project/rtl/imm_gen.sv,1795867909,systemVerilog,,D:/rv32i/rv32i_project/rtl/alu.sv,,imm_gen,,,,,,,,
 D:/rv32i/rv32i_project/rtl/pc_reg.sv,1795867902,systemVerilog,,D:/rv32i/rv32i_project/rtl/imem.sv,,pc_reg,,,,,,,,
 D:/rv32i/rv32i_project/rtl/regfile.sv,1795867907,systemVerilog,,D:/rv32i/rv32i_project/rtl/imm_gen.sv,,regfile,,,,,,,,
-D:/rv32i/rv32i_project/rtl/rv32i_top.sv,1795867921,systemVerilog,,,,rv32i_top,,,,,,,,
+D:/rv32i/rv32i_project/rtl/rv32i_top.sv,1795867921,systemVerilog,,D:/rv32i/rv32i_project/tb/tb_rv32i.sv,,rv32i_top,,,,,,,,
+D:/rv32i/rv32i_project/tb/tb_rv32i.sv,1795871508,systemVerilog,,,,tb_rv32i,,,,,,,,
+D:/rv32i/rv32i_project/tb/tb_units.sv,1795871511,systemVerilog,,,,tb_units,,,,,,,,

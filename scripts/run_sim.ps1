@@ -69,9 +69,9 @@ try {
     )
     if ($Top -eq "tb_rv32i") {
         $xelabArgs += @(
-            "-generic_top", "ENABLE_SILENT_STORE=$SilentStore",
-            "-generic_top", "ENABLE_NARROW_ALU=$NarrowAlu",
-            "-generic_top", "ENABLE_FUSION=$Fusion"
+            "-generic_top", "`"ENABLE_SILENT_STORE=$SilentStore`"",
+            "-generic_top", "`"ENABLE_NARROW_ALU=$NarrowAlu`"",
+            "-generic_top", "`"ENABLE_FUSION=$Fusion`""
         )
     }
     & xelab @xelabArgs
@@ -89,7 +89,7 @@ try {
     )
     if ($Hex -ne "") {
         $FullHex = (Resolve-Path $Hex).Path -replace "\\", "/"
-        $xsimArgs += @("-testplusarg", "HEX=$FullHex")
+        $xsimArgs += @("-testplusarg", "`"HEX=$FullHex`"")
     }
 
     $simOutput = & xsim @xsimArgs 2>&1

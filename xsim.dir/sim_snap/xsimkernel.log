@@ -1,0 +1,7 @@
+Running: xsim.dir/sim_snap/xsimk.exe -runall -simmode gui -testplusarg HEX=D:/rv32i/rv32i_project/programs/fusion.hex -wdb sim_snap.wdb -simrunnum 0 -socket 52489
+Design successfully loaded
+Design Loading Memory Usage: 25292 KB (Peak: 25292 KB)
+Design Loading CPU Usage: 452 ms
+Simulation completed
+Simulation Memory Usage: 26820 KB (Peak: 26820 KB)
+Simulation CPU Usage: 499 ms
