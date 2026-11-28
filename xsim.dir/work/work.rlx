@@ -1,0 +1,13 @@
+0.7
+2020.2
+Nov  7 2026
+01:28:33
+D:/rv32i/rv32i_project/rtl/alu.sv,1795867912,systemVerilog,,D:/rv32i/rv32i_project/rtl/branch_comp.sv,,alu,,,,,,,,
+D:/rv32i/rv32i_project/rtl/branch_comp.sv,1795867914,systemVerilog,,D:/rv32i/rv32i_project/rtl/dmem.sv,,branch_comp,,,,,,,,
+D:/rv32i/rv32i_project/rtl/control_unit.sv,1795867918,systemVerilog,,D:/rv32i/rv32i_project/rtl/rv32i_top.sv,,control_unit,,,,,,,,
+D:/rv32i/rv32i_project/rtl/dmem.sv,1795867916,systemVerilog,,D:/rv32i/rv32i_project/rtl/control_unit.sv,,dmem,,,,,,,,
+D:/rv32i/rv32i_project/rtl/imem.sv,1795867905,systemVerilog,,D:/rv32i/rv32i_project/rtl/regfile.sv,,imem,,,,,,,,
+D:/rv32i/rv32i_project/rtl/imm_gen.sv,1795867909,systemVerilog,,D:/rv32i/rv32i_project/rtl/alu.sv,,imm_gen,,,,,,,,
+D:/rv32i/rv32i_project/rtl/pc_reg.sv,1795867902,systemVerilog,,D:/rv32i/rv32i_project/rtl/imem.sv,,pc_reg,,,,,,,,
+D:/rv32i/rv32i_project/rtl/regfile.sv,1795867907,systemVerilog,,D:/rv32i/rv32i_project/rtl/imm_gen.sv,,regfile,,,,,,,,
+D:/rv32i/rv32i_project/rtl/rv32i_top.sv,1795867921,systemVerilog,,,,rv32i_top,,,,,,,,

@@ -1,0 +1,1 @@
+"work.rv32i_top" -s "phase1_elab_check" 

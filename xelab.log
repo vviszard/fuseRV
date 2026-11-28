@@ -1,0 +1,21 @@
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/AMDDesignTools/2026.2/Vivado/bin/unwrapped/win64.o/xelab.exe work.rv32i_top -s phase1_elab_check 
+Multi-threading is on. Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.pc_reg
+Compiling module work.imem
+Compiling module work.control_unit
+Compiling module work.regfile
+Compiling module work.imm_gen
+Compiling module work.branch_comp
+Compiling module work.alu
+Compiling module work.dmem
+Compiling module work.rv32i_top
+Built simulation snapshot phase1_elab_check

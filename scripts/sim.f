@@ -1,0 +1,9 @@
+rtl/pc_reg.sv
+rtl/imem.sv
+rtl/regfile.sv
+rtl/imm_gen.sv
+rtl/alu.sv
+rtl/branch_comp.sv
+rtl/dmem.sv
+rtl/control_unit.sv
+rtl/rv32i_top.sv
