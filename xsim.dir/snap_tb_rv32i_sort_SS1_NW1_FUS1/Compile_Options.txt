@@ -1,0 +1,1 @@
+"work.tb_rv32i" -debug "typical" -s "snap_tb_rv32i_sort_SS1_NW1_FUS1" --log "D:\rv32i\rv32i_project\sim_work/xelab.log" -generic_top "ENABLE_SILENT_STORE=1" -generic_top "ENABLE_NARROW_ALU=1" -generic_top "ENABLE_FUSION=1" 

@@ -1,0 +1,7 @@
+Running: xsim.dir/snap_tb_units_nohex_SS0_NW0_FUS0/xsimk.exe -wdb D:\rv32i\rv32i_project\sim_work\snap_tb_units_nohex_SS0_NW0_FUS0.wdb -runall -simmode gui -simrunnum 0 -socket 53435
+Design successfully loaded
+Design Loading Memory Usage: 26744 KB (Peak: 26744 KB)
+Design Loading CPU Usage: 437 ms
+Simulation completed
+Simulation Memory Usage: 28044 KB (Peak: 28044 KB)
+Simulation CPU Usage: 468 ms

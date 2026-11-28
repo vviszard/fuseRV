@@ -37,8 +37,8 @@ module rv32i_top #(
     // Control Path Signals
     logic        reg_write;
     logic        mem_write;
-    logic        alu_src_a;
-    logic        alu_src_b;
+    logic [1:0]  alu_src_a;
+    logic [1:0]  alu_src_b;
     logic [1:0]  result_src;
     logic [2:0]  imm_src;
     logic [3:0]  alu_ctrl;
@@ -49,6 +49,7 @@ module rv32i_top #(
     logic [31:0] rs1_data;
     logic [31:0] rs2_data;
     logic [31:0] imm_ext;
+    logic [31:0] imm1_ext_i;
     logic        br_eq;
     logic        br_lt;
     logic        br_ltu;
@@ -138,9 +139,28 @@ module rv32i_top #(
         .br_ltu   (br_ltu)
     );
 
-    // ALU Operand Muxes & ALU
-    assign alu_a = alu_src_a ? pc : rs1_data;
-    assign alu_b = alu_src_b ? imm_ext : rs2_data;
+    // ALU Operand Muxes & ALU (includes Phase 5 LUI+ADDI fusion operand routing)
+    assign imm1_ext_i = {{20{instr1[31]}}, instr1[31:20]};
+
+    always_comb begin
+        alu_a = rs1_data;
+        case (alu_src_a)
+            2'b00:   alu_a = rs1_data;
+            2'b01:   alu_a = pc;
+            2'b10:   alu_a = imm_ext;
+            default: alu_a = rs1_data;
+        endcase
+    end
+
+    always_comb begin
+        alu_b = rs2_data;
+        case (alu_src_b)
+            2'b00:   alu_b = rs2_data;
+            2'b01:   alu_b = imm_ext;
+            2'b10:   alu_b = imm1_ext_i;
+            default: alu_b = rs2_data;
+        endcase
+    end
 
     alu #(
         .ENABLE_NARROW_ALU (ENABLE_NARROW_ALU)

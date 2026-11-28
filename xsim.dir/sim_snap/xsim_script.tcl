@@ -1,1 +1,1 @@
-xsim {sim_snap} -testplusarg HEX=D:/rv32i/rv32i_project/programs/fusion.hex -autoloadwcfg -runall
+xsim {sim_snap} -wdb {D:\rv32i\rv32i_project\sim_work\tb_units_nohex_SS0_NW0_FUS0.wdb} -autoloadwcfg -runall

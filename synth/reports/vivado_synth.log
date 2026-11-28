@@ -1,0 +1,1646 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 28-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sat Nov 28 22:07:18 2026
+# Process ID         : 16172
+# Current directory  : D:/rv32i/rv32i_project
+# Command line       : vivado.exe -mode batch -source synth/run_ablation_synth.tcl -log D:\rv32i\rv32i_project\synth\reports\vivado_synth.log -journal D:\rv32i\rv32i_project\synth\reports\vivado_synth.jou
+# Log file           : D:/rv32i/rv32i_project/synth/reports/vivado_synth.log
+# Journal file       : D:\rv32i\rv32i_project\synth\reports\vivado_synth.jou
+# Running On         : LAPTOP-2D2QGQCP
+# Platform           : Windows 10
+# Operating System   : 19045
+# Processor Detail   : AMD Ryzen 3 3250U with Radeon Graphics         
+# CPU Frequency      : 2595 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 4
+# Host memory        : 10677 MB
+# Swap memory        : 5637 MB
+# Total Virtual      : 16314 MB
+# Available Virtual  : 5613 MB
+#-----------------------------------------------------------
+source synth/run_ablation_synth.tcl
+# set_param general.maxThreads 2
+# set script_dir [file dirname [file normalize [info script]]]
+# set proj_root  [file dirname $script_dir]
+# set rtl_files  [lsort [glob [file join $proj_root "rtl" "*.sv"]]]
+# set report_dir [file join $script_dir "reports"]
+# set imem_hex   [file join $proj_root "programs" "fusion.hex"]
+# file mkdir $report_dir
+# set configs {
+#     {baseline     0 0 0}
+#     {power_opt    1 1 0}
+#     {fusion_only  0 0 1}
+#     {all_combined 1 1 1}
+# }
+# foreach cfg $configs {
+#     lassign $cfg cfg_name ss nw fus
+# 
+#     puts "============================================================"
+#     puts " Vivado Batch Synth: $cfg_name (SS=$ss NW=$nw FUS=$fus)"
+#     puts " Part: xc7a35tcsg324-1 | IMEM: $imem_hex"
+#     puts "============================================================"
+# 
+#     read_verilog -sv $rtl_files
+# 
+#     synth_design -top rv32i_top -part xc7a35tcsg324-1 \
+#         -generic ENABLE_SILENT_STORE=$ss \
+#         -generic ENABLE_NARROW_ALU=$nw \
+#         -generic ENABLE_FUSION=$fus \
+#         -generic IMEM_INIT_FILE=$imem_hex
+# 
+#     create_clock -period 20.000 -name clk [get_ports clk]
+# 
+#     report_utilization    -file [file join $report_dir "${cfg_name}_utilization.rpt"]
+#     report_timing_summary -max_paths 10 -input_pins -file [file join $report_dir "${cfg_name}_timing.rpt"]
+#     report_power          -file [file join $report_dir "${cfg_name}_power.rpt"]
+# 
+#     close_design
+# }
+============================================================
+ Vivado Batch Synth: baseline (SS=0 NW=0 FUS=0)
+ Part: xc7a35tcsg324-1 | IMEM: D:/rv32i/rv32i_project/programs/fusion.hex
+============================================================
+read_verilog: Time (s): cpu = 00:00:49 ; elapsed = 00:00:32 . Memory (MB): peak = 590.191 ; gain = 300.395
+Command: synth_design -top rv32i_top -part xc7a35tcsg324-1 -generic ENABLE_SILENT_STORE=0 -generic ENABLE_NARROW_ALU=0 -generic ENABLE_FUSION=0 -generic IMEM_INIT_FILE=D:/rv32i/rv32i_project/programs/fusion.hex
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 17664
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1239.090 ; gain = 593.750
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'rv32i_top' [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b0 
+	Parameter ENABLE_NARROW_ALU bound to: 1'b0 
+	Parameter ENABLE_FUSION bound to: 1'b0 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imem' [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b0 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file 'D:/rv32i/rv32i_project/programs/fusion.hex' is read successfully [D:/rv32i/rv32i_project/rtl/imem.sv:34]
+INFO: [Synth 8-6155] done synthesizing module 'imem' (0#1) [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b0 
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/control_unit.sv:197]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'regfile' [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'regfile' (0#1) [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imm_gen' [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'imm_gen' (0#1) [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'branch_comp' [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'branch_comp' (0#1) [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'alu' [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+	Parameter ENABLE_NARROW_ALU bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'dmem' [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'dmem' (0#1) [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:191]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:208]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_top' (0#1) [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+WARNING: [Synth 8-7129] Port addr[31] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[30] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[29] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[28] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[27] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[26] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[25] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[24] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[23] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[22] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[21] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[20] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[19] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[18] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[17] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[16] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[15] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[14] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[13] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[12] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[11] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[10] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[1] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[0] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[31] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[29] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[28] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[27] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[26] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[25] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[11] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[10] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[9] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[8] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[7] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[31] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[30] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[29] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[28] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[27] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[26] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[25] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[14] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[13] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[12] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[11] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[10] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[9] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[8] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[7] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[6] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[5] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[4] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[3] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[2] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[1] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[0] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port is_last_word in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:31 ; elapsed = 00:00:33 . Memory (MB): peak = 1363.766 ; gain = 718.426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 1363.766 ; gain = 718.426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcsg324-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7a35tcsg324-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:32 ; elapsed = 00:00:35 . Memory (MB): peak = 1363.766 ; gain = 718.426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:33 ; elapsed = 00:00:35 . Memory (MB): peak = 1363.766 ; gain = 718.426
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---RAMs : 
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	 257 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 2     
+	   4 Input   32 Bit        Muxes := 4     
+	   2 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 3     
+	  10 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:16 ; elapsed = 00:01:23 . Memory (MB): peak = 1727.121 ; gain = 1081.781
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:17 ; elapsed = 00:01:23 . Memory (MB): peak = 1728.004 ; gain = 1082.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:19 ; elapsed = 00:01:25 . Memory (MB): peak = 1728.004 ; gain = 1082.664
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:38 ; elapsed = 00:01:47 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:38 ; elapsed = 00:01:47 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:38 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:38 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:38 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:38 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |BUFG      |     1|
+|2     |CARRY4    |    67|
+|3     |LUT1      |    15|
+|4     |LUT2      |    62|
+|5     |LUT3      |    47|
+|6     |LUT4      |   198|
+|7     |LUT5      |   159|
+|8     |LUT6      |   439|
+|9     |RAM256X1S |    32|
+|10    |RAM32M    |    10|
+|11    |RAM32X1D  |     4|
+|12    |FDRE      |    65|
+|13    |IBUF      |     2|
+|14    |OBUF      |   193|
++------+----------+------+
+
+Report Instance Areas: 
++------+----------------+------------+------+
+|      |Instance        |Module      |Cells |
++------+----------------+------------+------+
+|1     |top             |            |  1294|
+|2     |  u_alu         |alu         |    27|
+|3     |  u_branch_comp |branch_comp |    11|
+|4     |  u_dmem        |dmem        |    32|
+|5     |  u_pc_reg      |pc_reg      |   869|
+|6     |  u_regfile     |regfile     |   117|
++------+----------------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:39 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 101 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:39 ; elapsed = 00:01:48 . Memory (MB): peak = 1860.172 ; gain = 1214.832
+Synthesis Optimization Complete : Time (s): cpu = 00:01:39 ; elapsed = 00:01:48 . Memory (MB): peak = 1861.199 ; gain = 1214.832
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.222 . Memory (MB): peak = 1868.293 ; gain = 7.094 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.927 . Memory (MB): peak = 1880.309 ; gain = 12.016 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.932 . Memory (MB): peak = 1880.309 ; gain = 12.016 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.038 . Memory (MB): peak = 1880.309 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 113 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.251 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.346 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1880.309 ; gain = 19.109 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1880.309 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1901.070 ; gain = 20.762 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1901.070 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1966.035 ; gain = 64.965 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1966.035 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.041 . Memory (MB): peak = 1967.641 ; gain = 1.605 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.261 . Memory (MB): peak = 1967.688 ; gain = 0.047 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.374 . Memory (MB): peak = 1967.688 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1967.688 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1967.688 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1967.688 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1967.688 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.177 . Memory (MB): peak = 1992.570 ; gain = 24.883 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 1992.570 ; gain = 91.500 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1992.570 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1992.570 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: 93cb7cf
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+61 Infos, 100 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:50 ; elapsed = 00:02:01 . Memory (MB): peak = 1994.539 ; gain = 1352.227
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 1994.539 ; gain = 0.000
+Command: report_power -file D:/rv32i/rv32i_project/synth/reports/baseline_power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+64 Infos, 100 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+============================================================
+ Vivado Batch Synth: power_opt (SS=1 NW=1 FUS=0)
+ Part: xc7a35tcsg324-1 | IMEM: D:/rv32i/rv32i_project/programs/fusion.hex
+============================================================
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/alu.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/branch_comp.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/control_unit.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/dmem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imm_gen.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/pc_reg.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/regfile.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/rv32i_top.sv' cannot be added to the project because it already exists in the project, skipping this file
+Command: synth_design -top rv32i_top -part xc7a35tcsg324-1 -generic ENABLE_SILENT_STORE=1 -generic ENABLE_NARROW_ALU=1 -generic ENABLE_FUSION=0 -generic IMEM_INIT_FILE=D:/rv32i/rv32i_project/programs/fusion.hex
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'rv32i_top' [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b1 
+	Parameter ENABLE_NARROW_ALU bound to: 1'b1 
+	Parameter ENABLE_FUSION bound to: 1'b0 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imem' [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b0 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file 'D:/rv32i/rv32i_project/programs/fusion.hex' is read successfully [D:/rv32i/rv32i_project/rtl/imem.sv:34]
+INFO: [Synth 8-6155] done synthesizing module 'imem' (0#1) [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b0 
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/control_unit.sv:197]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'regfile' [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'regfile' (0#1) [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imm_gen' [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'imm_gen' (0#1) [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'branch_comp' [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'branch_comp' (0#1) [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'alu' [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+	Parameter ENABLE_NARROW_ALU bound to: 1'b1 
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'dmem' [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b1 
+INFO: [Synth 8-6155] done synthesizing module 'dmem' (0#1) [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:191]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:208]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_top' (0#1) [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[31] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[29] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[28] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[27] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[26] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[25] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[11] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[10] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[9] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[8] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[7] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[31] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[30] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[29] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[28] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[27] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[26] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[25] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[14] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[13] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[12] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[11] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[10] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[9] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[8] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[7] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[6] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[5] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[4] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[3] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[2] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[1] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr1[0] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port is_last_word in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[16] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[15] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[14] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[13] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[12] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[11] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[10] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[1] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[0] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:32 ; elapsed = 00:00:35 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
+	   3 Input   17 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input     16 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---RAMs : 
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	 257 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 5     
+	   3 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 4     
+	   2 Input   17 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 5     
+	  10 Input    1 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[31] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[29] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[28] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[27] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[26] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[25] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:22 ; elapsed = 00:01:26 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:24 ; elapsed = 00:01:29 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:42 ; elapsed = 00:01:47 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:42 ; elapsed = 00:01:47 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |BUFG      |     1|
+|2     |CARRY4    |    95|
+|3     |LUT1      |    10|
+|4     |LUT2      |   133|
+|5     |LUT3      |    84|
+|6     |LUT4      |   237|
+|7     |LUT5      |   153|
+|8     |LUT6      |   463|
+|9     |RAM256X1S |    32|
+|10    |RAM32M    |    10|
+|11    |RAM32X1D  |     4|
+|12    |FDRE      |   129|
+|13    |IBUF      |     2|
+|14    |OBUF      |   193|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 101 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+Synthesis Optimization Complete : Time (s): cpu = 00:01:43 ; elapsed = 00:01:48 . Memory (MB): peak = 1994.539 ; gain = 0.000
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.703 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.707 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.047 . Memory (MB): peak = 1994.539 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 141 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.333 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.622 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1994.539 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2027.699 ; gain = 33.160 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2027.699 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.028 . Memory (MB): peak = 2027.699 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.330 . Memory (MB): peak = 2027.848 ; gain = 0.148 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.438 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.098 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2027.848 ; gain = 33.309 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2027.848 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2027.848 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: 89d267b9
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+121 Infos, 209 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:54 ; elapsed = 00:02:01 . Memory (MB): peak = 2052.715 ; gain = 58.176
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 2052.715 ; gain = 0.000
+Command: report_power -file D:/rv32i/rv32i_project/synth/reports/power_opt_power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+124 Infos, 209 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+============================================================
+ Vivado Batch Synth: fusion_only (SS=0 NW=0 FUS=1)
+ Part: xc7a35tcsg324-1 | IMEM: D:/rv32i/rv32i_project/programs/fusion.hex
+============================================================
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/alu.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/branch_comp.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/control_unit.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/dmem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imm_gen.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/pc_reg.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/regfile.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/rv32i_top.sv' cannot be added to the project because it already exists in the project, skipping this file
+Command: synth_design -top rv32i_top -part xc7a35tcsg324-1 -generic ENABLE_SILENT_STORE=0 -generic ENABLE_NARROW_ALU=0 -generic ENABLE_FUSION=1 -generic IMEM_INIT_FILE=D:/rv32i/rv32i_project/programs/fusion.hex
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'rv32i_top' [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b0 
+	Parameter ENABLE_NARROW_ALU bound to: 1'b0 
+	Parameter ENABLE_FUSION bound to: 1'b1 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imem' [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b1 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file 'D:/rv32i/rv32i_project/programs/fusion.hex' is read successfully [D:/rv32i/rv32i_project/rtl/imem.sv:34]
+INFO: [Synth 8-6155] done synthesizing module 'imem' (0#1) [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b1 
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/control_unit.sv:197]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'regfile' [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'regfile' (0#1) [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imm_gen' [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'imm_gen' (0#1) [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'branch_comp' [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'branch_comp' (0#1) [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'alu' [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+	Parameter ENABLE_NARROW_ALU bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'dmem' [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b0 
+INFO: [Synth 8-6155] done synthesizing module 'dmem' (0#1) [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:191]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:208]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_top' (0#1) [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+WARNING: [Synth 8-7129] Port addr[31] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[30] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[29] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[28] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[27] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[26] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[25] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[24] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[23] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[22] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[21] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[20] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[19] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[18] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[17] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[16] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[15] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[14] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[13] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[12] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[11] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[10] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[1] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port addr[0] in module dmem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[16] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[15] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[14] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[13] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[12] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[11] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[10] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[1] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[0] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:31 ; elapsed = 00:00:33 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:31 ; elapsed = 00:00:33 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:31 ; elapsed = 00:00:33 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 2     
+	                1 Bit    Registers := 1     
++---RAMs : 
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	 257 Input   32 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 3     
+	   4 Input   32 Bit        Muxes := 4     
+	   2 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 3     
+	  10 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[16] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[15] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[14] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:53 ; elapsed = 00:01:58 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:54 ; elapsed = 00:02:00 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+--------------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object         | Inference | Size (Depth x Width) | Primitives      | 
++------------+--------------------+-----------+----------------------+-----------------+
+|rv32i_top   | u_regfile/regs_reg | Implied   | 32 x 32              | RAM32M x 12     | 
+|rv32i_top   | u_dmem/mem_reg     | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+--------------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:58 ; elapsed = 00:02:04 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:19 ; elapsed = 00:02:26 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:19 ; elapsed = 00:02:26 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |BUFG      |     1|
+|2     |CARRY4    |    75|
+|3     |LUT1      |     7|
+|4     |LUT2      |   146|
+|5     |LUT3      |   134|
+|6     |LUT4      |   100|
+|7     |LUT5      |   141|
+|8     |LUT6      |   487|
+|9     |RAM256X1S |    32|
+|10    |RAM32M    |    10|
+|11    |RAM32X1D  |     4|
+|12    |FDRE      |    97|
+|13    |IBUF      |     2|
+|14    |OBUF      |   193|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 101 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+Synthesis Optimization Complete : Time (s): cpu = 00:02:19 ; elapsed = 00:02:27 . Memory (MB): peak = 2052.715 ; gain = 0.000
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.423 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.426 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.049 . Memory (MB): peak = 2052.715 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 121 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.214 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.390 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.891 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.271 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.460 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.085 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2052.715 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2052.715 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: fd722517
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+181 Infos, 318 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:30 ; elapsed = 00:02:40 . Memory (MB): peak = 2074.496 ; gain = 21.781
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 2074.496 ; gain = 0.000
+Command: report_power -file D:/rv32i/rv32i_project/synth/reports/fusion_only_power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+184 Infos, 318 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+============================================================
+ Vivado Batch Synth: all_combined (SS=1 NW=1 FUS=1)
+ Part: xc7a35tcsg324-1 | IMEM: D:/rv32i/rv32i_project/programs/fusion.hex
+============================================================
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/alu.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/branch_comp.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/control_unit.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/dmem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imem.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/imm_gen.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/pc_reg.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/regfile.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File 'D:/rv32i/rv32i_project/rtl/rv32i_top.sv' cannot be added to the project because it already exists in the project, skipping this file
+Command: synth_design -top rv32i_top -part xc7a35tcsg324-1 -generic ENABLE_SILENT_STORE=1 -generic ENABLE_NARROW_ALU=1 -generic ENABLE_FUSION=1 -generic IMEM_INIT_FILE=D:/rv32i/rv32i_project/programs/fusion.hex
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a35t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'rv32i_top' [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b1 
+	Parameter ENABLE_NARROW_ALU bound to: 1'b1 
+	Parameter ENABLE_FUSION bound to: 1'b1 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [D:/rv32i/rv32i_project/rtl/pc_reg.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imem' [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b1 
+	Parameter IMEM_INIT_FILE bound to: D:/rv32i/rv32i_project/programs/fusion.hex - type: string 
+INFO: [Synth 8-3876] $readmem data file 'D:/rv32i/rv32i_project/programs/fusion.hex' is read successfully [D:/rv32i/rv32i_project/rtl/imem.sv:34]
+INFO: [Synth 8-6155] done synthesizing module 'imem' (0#1) [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'control_unit' [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+	Parameter ENABLE_FUSION bound to: 1'b1 
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/control_unit.sv:197]
+INFO: [Synth 8-6155] done synthesizing module 'control_unit' (0#1) [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'regfile' [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'regfile' (0#1) [D:/rv32i/rv32i_project/rtl/regfile.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'imm_gen' [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'imm_gen' (0#1) [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'branch_comp' [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6155] done synthesizing module 'branch_comp' (0#1) [D:/rv32i/rv32i_project/rtl/branch_comp.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'alu' [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+	Parameter ENABLE_NARROW_ALU bound to: 1'b1 
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [D:/rv32i/rv32i_project/rtl/alu.sv:3]
+INFO: [Synth 8-6157] synthesizing module 'dmem' [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+	Parameter ENABLE_SILENT_STORE bound to: 1'b1 
+INFO: [Synth 8-6155] done synthesizing module 'dmem' (0#1) [D:/rv32i/rv32i_project/rtl/dmem.sv:3]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:191]
+INFO: [Synth 8-226] default block is never used [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:208]
+INFO: [Synth 8-6155] done synthesizing module 'rv32i_top' (0#1) [D:/rv32i/rv32i_project/rtl/rv32i_top.sv:3]
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[16] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[15] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[14] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[13] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[12] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[11] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[10] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[1] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[0] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:31 ; elapsed = 00:00:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:31 ; elapsed = 00:00:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:31 ; elapsed = 00:00:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 4     
+	   3 Input   32 Bit       Adders := 1     
+	   3 Input   17 Bit       Adders := 1     
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input     16 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 1     
+	                1 Bit    Registers := 1     
++---RAMs : 
+	               8K Bit	(256 X 32 bit)          RAMs := 1     
+	             1024 Bit	(32 X 32 bit)          RAMs := 1     
++---Muxes : 
+	 257 Input   32 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 6     
+	   3 Input   32 Bit        Muxes := 1     
+	   4 Input   32 Bit        Muxes := 4     
+	   2 Input   17 Bit        Muxes := 1     
+	   2 Input   16 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 1     
+	   8 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 5     
+	  10 Input    1 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port instr[6] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[5] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[4] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[3] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[2] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[1] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr[0] in module imm_gen is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imm_gen.sv:3]
+WARNING: [Synth 8-7129] Port instr0[24] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[23] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[22] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[21] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[20] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[19] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[18] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[17] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[16] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port instr0[15] in module control_unit is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/control_unit.sv:3]
+WARNING: [Synth 8-7129] Port pc[31] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[30] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[29] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[28] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[27] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[26] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[25] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[24] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[23] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[22] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[21] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[20] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[19] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[18] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[17] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[16] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[15] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[14] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[13] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[12] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[11] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[10] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[1] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+WARNING: [Synth 8-7129] Port pc[0] in module imem is either unconnected or has no load [D:/rv32i/rv32i_project/rtl/imem.sv:3]
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:03 ; elapsed = 00:01:09 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives      | 
++------------+------------+-----------+----------------------+-----------------+
+|u_regfile   | regs_reg   | Implied   | 32 x 32              | RAM32M x 12     | 
+|u_dmem      | mem_reg    | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+------------+-----------+----------------------+-----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:06 ; elapsed = 00:01:12 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+------------+-----------+----------------------+-----------------+
+|Module Name | RTL Object | Inference | Size (Depth x Width) | Primitives      | 
++------------+------------+-----------+----------------------+-----------------+
+|u_regfile   | regs_reg   | Implied   | 32 x 32              | RAM32M x 12     | 
+|u_dmem      | mem_reg    | Implied   | 256 x 32             | RAM256X1S x 32  | 
++------------+------------+-----------+----------------------+-----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:09 ; elapsed = 00:01:15 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:27 ; elapsed = 00:01:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:27 ; elapsed = 00:01:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:27 ; elapsed = 00:01:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:27 ; elapsed = 00:01:34 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:27 ; elapsed = 00:01:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:27 ; elapsed = 00:01:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |BUFG      |     1|
+|2     |CARRY4    |   103|
+|3     |LUT1      |     9|
+|4     |LUT2      |   152|
+|5     |LUT3      |    50|
+|6     |LUT4      |   191|
+|7     |LUT5      |   192|
+|8     |LUT6      |   546|
+|9     |RAM256X1S |    32|
+|10    |RAM32M    |    10|
+|11    |RAM32X1D  |     4|
+|12    |FDRE      |   161|
+|13    |IBUF      |     2|
+|14    |OBUF      |   193|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:27 ; elapsed = 00:01:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 82 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:27 ; elapsed = 00:01:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+Synthesis Optimization Complete : Time (s): cpu = 00:01:27 ; elapsed = 00:01:35 . Memory (MB): peak = 2074.496 ; gain = 0.000
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.760 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.763 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.048 . Memory (MB): peak = 2074.496 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 149 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.295 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.453 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.331 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.472 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.113 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2074.496 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2074.496 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 46 instances were transformed.
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 32 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+Synth Design complete | Checksum: 713e9e9e
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+240 Infos, 409 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:39 ; elapsed = 00:01:48 . Memory (MB): peak = 2087.102 ; gain = 12.605
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+report_timing_summary: Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 2087.102 ; gain = 0.000
+Command: report_power -file D:/rv32i/rv32i_project/synth/reports/all_combined_power.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+243 Infos, 409 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# puts "============================================================"
+============================================================
+# puts " ALL 4 ABLATION SYNTHESIS RUNS COMPLETED SUCCESSFULLY"
+ ALL 4 ABLATION SYNTHESIS RUNS COMPLETED SUCCESSFULLY
+# puts " Reports saved in: $report_dir"
+ Reports saved in: D:/rv32i/rv32i_project/synth/reports
+# puts "============================================================"
+============================================================
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 28 22:18:38 2026...

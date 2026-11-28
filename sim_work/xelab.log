@@ -1,7 +1,7 @@
 Vivado Simulator v2026.2
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: D:/AMDDesignTools/2026.2/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_rv32i -debug typical -s sim_snap --log D:\rv32i\rv32i_project\sim_work/xelab.log -generic_top ENABLE_SILENT_STORE=0 -generic_top ENABLE_NARROW_ALU=0 -generic_top ENABLE_FUSION=0 
+Running: D:/AMDDesignTools/2026.2/Vivado/bin/unwrapped/win64.o/xelab.exe work.tb_rv32i -debug typical -s snap_tb_rv32i_fusion_SS1_NW1_FUS1 --log D:\rv32i\rv32i_project\sim_work/xelab.log -generic_top ENABLE_SILENT_STORE=1 -generic_top ENABLE_NARROW_ALU=1 -generic_top ENABLE_FUSION=1 
 Multi-threading is on. Using 2 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
@@ -10,13 +10,13 @@ Starting simulation data flow analysis
 Completed simulation data flow analysis
 Time Resolution for simulation is 1ps
 Compiling module work.pc_reg
-Compiling module work.imem
-Compiling module work.control_unit
+Compiling module work.imem(ENABLE_FUSION=1'b1)
+Compiling module work.control_unit(ENABLE_FUSION=1'b1)
 Compiling module work.regfile
 Compiling module work.imm_gen
 Compiling module work.branch_comp
-Compiling module work.alu
-Compiling module work.dmem
-Compiling module work.rv32i_top
+Compiling module work.alu(ENABLE_NARROW_ALU=1'b1)
+Compiling module work.dmem(ENABLE_SILENT_STORE=1'b1)
+Compiling module work.rv32i_top(ENABLE_SILENT_STORE=1'...
 Compiling module work.tb_rv32i(ENABLE_SILENT_STORE=1'b...
-Built simulation snapshot sim_snap
+Built simulation snapshot snap_tb_rv32i_fusion_SS1_NW1_FUS1

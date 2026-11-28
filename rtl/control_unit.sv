@@ -11,8 +11,8 @@ module control_unit #(
     input  logic        br_ltu,
     output logic        reg_write,
     output logic        mem_write,
-    output logic        alu_src_a,
-    output logic        alu_src_b,
+    output logic [1:0]  alu_src_a,
+    output logic [1:0]  alu_src_b,
     output logic [1:0]  result_src,
     output logic [2:0]  imm_src,
     output logic [3:0]  alu_ctrl,
@@ -62,26 +62,54 @@ module control_unit #(
     localparam logic [1:0] PC_JALR   = 2'b10;
     localparam logic [1:0] PC_PLUS8  = 2'b11;
 
-    logic [6:0] opcode;
-    logic [2:0] funct3;
-    logic [6:0] funct7;
+    logic [6:0]  opcode;
+    logic [4:0]  rd0;
+    logic [2:0]  funct3;
+    logic [6:0]  funct7;
 
-    logic       alu_op_ri;
-    logic       branch;
-    logic       jump;
-    logic       jalr;
-    logic       branch_taken;
+    logic [6:0]  op1;
+    logic [4:0]  rd1;
+    logic [2:0]  f3_1;
+    logic [4:0]  rs1_1;
+    logic [11:0] imm12_1;
 
-    assign opcode = instr0[6:0];
-    assign funct3 = instr0[14:12];
-    assign funct7 = instr0[31:25];
+    logic        alu_op_ri;
+    logic        branch;
+    logic        jump;
+    logic        jalr;
+    logic        branch_taken;
+    logic        can_fuse;
+    logic        fuse_lui_addi;
+    logic        fuse_add_lw;
+
+    assign opcode  = instr0[6:0];
+    assign rd0     = instr0[11:7];
+    assign funct3  = instr0[14:12];
+    assign funct7  = instr0[31:25];
+
+    assign op1     = instr1[6:0];
+    assign rd1     = instr1[11:7];
+    assign f3_1    = instr1[14:12];
+    assign rs1_1   = instr1[19:15];
+    assign imm12_1 = instr1[31:20];
+
+    // Phase 5: Macro-Op Fusion Pair Detection (gated by ENABLE_FUSION)
+    always_comb begin
+        can_fuse      = ENABLE_FUSION && !is_last_word && (rd0 != 5'd0) &&
+                        (rd0 == rd1) && (rs1_1 == rd0);
+        fuse_lui_addi = can_fuse && (opcode == OP_LUI) &&
+                        (op1 == OP_ITYPE) && (f3_1 == 3'b000);
+        fuse_add_lw   = can_fuse && (opcode == OP_RTYPE) && (funct3 == 3'b000) &&
+                        (funct7 == 7'b0000000) && (op1 == OP_LOAD) &&
+                        (f3_1 == 3'b010) && (imm12_1 == 12'd0);
+    end
 
     // Main Decoder
     always_comb begin
         reg_write  = 1'b0;
         mem_write  = 1'b0;
-        alu_src_a  = 1'b0;
-        alu_src_b  = 1'b0;
+        alu_src_a  = 2'b00;
+        alu_src_b  = 2'b00;
         result_src = WB_ALU;
         imm_src    = IMM_I;
         alu_op_ri  = 1'b0;
@@ -92,15 +120,15 @@ module control_unit #(
         case (opcode)
             OP_RTYPE: begin
                 reg_write  = 1'b1;
-                alu_src_a  = 1'b0;
-                alu_src_b  = 1'b0;
-                result_src = WB_ALU;
+                alu_src_a  = 2'b00;
+                alu_src_b  = 2'b00;
+                result_src = fuse_add_lw ? WB_MEM : WB_ALU;
                 alu_op_ri  = 1'b1;
             end
             OP_ITYPE: begin
                 reg_write  = 1'b1;
-                alu_src_a  = 1'b0;
-                alu_src_b  = 1'b1;
+                alu_src_a  = 2'b00;
+                alu_src_b  = 2'b01;
                 result_src = WB_ALU;
                 imm_src    = IMM_I;
                 alu_op_ri  = 1'b1;
@@ -108,8 +136,8 @@ module control_unit #(
             OP_LOAD: begin
                 if (funct3 == 3'b010) begin // LW
                     reg_write  = 1'b1;
-                    alu_src_a  = 1'b0;
-                    alu_src_b  = 1'b1;
+                    alu_src_a  = 2'b00;
+                    alu_src_b  = 2'b01;
                     result_src = WB_MEM;
                     imm_src    = IMM_I;
                 end
@@ -117,8 +145,8 @@ module control_unit #(
             OP_STORE: begin
                 if (funct3 == 3'b010) begin // SW
                     mem_write  = 1'b1;
-                    alu_src_a  = 1'b0;
-                    alu_src_b  = 1'b1;
+                    alu_src_a  = 2'b00;
+                    alu_src_b  = 2'b01;
                     imm_src    = IMM_S;
                 end
             end
@@ -135,8 +163,8 @@ module control_unit #(
             OP_JALR: begin
                 if (funct3 == 3'b000) begin // JALR
                     reg_write  = 1'b1;
-                    alu_src_a  = 1'b0;
-                    alu_src_b  = 1'b1;
+                    alu_src_a  = 2'b00;
+                    alu_src_b  = 2'b01;
                     result_src = WB_PC4;
                     imm_src    = IMM_I;
                     jalr       = 1'b1;
@@ -144,13 +172,15 @@ module control_unit #(
             end
             OP_LUI: begin
                 reg_write  = 1'b1;
-                result_src = WB_IMM;
+                alu_src_a  = fuse_lui_addi ? 2'b10 : 2'b00;
+                alu_src_b  = fuse_lui_addi ? 2'b10 : 2'b00;
+                result_src = fuse_lui_addi ? WB_ALU : WB_IMM;
                 imm_src    = IMM_U;
             end
             OP_AUIPC: begin
                 reg_write  = 1'b1;
-                alu_src_a  = 1'b1; // PC
-                alu_src_b  = 1'b1; // imm_u
+                alu_src_a  = 2'b01; // PC
+                alu_src_b  = 2'b01; // imm_u
                 result_src = WB_ALU;
                 imm_src    = IMM_U;
             end
@@ -194,20 +224,17 @@ module control_unit #(
         end
     end
 
-    // Next PC Select + Phase 5 Macro-Op Fusion Pass-Through Hook
+    // Next PC Select + Macro-Op Fusion PC+8 Advance
     always_comb begin
         pc_src   = PC_PLUS4;
-        fused_op = 1'b0;
+        fused_op = fuse_lui_addi || fuse_add_lw;
 
-        if (jalr) begin
+        if (fused_op) begin
+            pc_src = PC_PLUS8;
+        end else if (jalr) begin
             pc_src = PC_JALR;
         end else if (jump || branch_taken) begin
             pc_src = PC_TARGET;
-        end
-
-        // Phase 1 baseline: ENABLE_FUSION is wired as a 0-default pass-through.
-        if (ENABLE_FUSION && !is_last_word && (instr1 == 32'h0000_0000)) begin
-            fused_op = 1'b0;
         end
     end
 

@@ -1,0 +1,7 @@
+Running: xsim.dir/snap_tb_rv32i_smoke_SS1_NW1_FUS1/xsimk.exe -wdb D:\rv32i\rv32i_project\sim_work\snap_tb_rv32i_smoke_SS1_NW1_FUS1.wdb -runall -simmode gui -testplusarg HEX=D:/rv32i/rv32i_project/programs/smoke.hex -simrunnum 0 -socket 53491
+Design successfully loaded
+Design Loading Memory Usage: 26580 KB (Peak: 26580 KB)
+Design Loading CPU Usage: 359 ms
+Simulation completed
+Simulation Memory Usage: 28056 KB (Peak: 28056 KB)
+Simulation CPU Usage: 436 ms

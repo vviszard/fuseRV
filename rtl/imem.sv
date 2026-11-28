@@ -13,6 +13,7 @@ module imem #(
 
     logic [31:0] mem [0:255];
     logic [7:0]  word_addr;
+    logic [7:0]  next_word_addr;
 
 `ifndef SYNTHESIS
     string hex_file;
@@ -35,14 +36,16 @@ module imem #(
 `endif
     end
 
-    assign word_addr = pc[9:2];
+    assign word_addr      = pc[9:2];
+    assign next_word_addr = word_addr + 8'd1;
 
-    // Phase 1 baseline: instr1 is passed through as NOP (ENABLE_FUSION = 0).
-    // Phase 5 will enable dual-word fetch at pc + 4 when ENABLE_FUSION == 1.
+    // Phase 5: Dual-word combinational read when ENABLE_FUSION == 1
+    // Clamp instr1 to NOP when pc[9:2] == 8'hFF to prevent out-of-bounds wraparound.
     always_comb begin
         instr0 = mem[word_addr];
-        instr1 = NOP_INSTR;
         if (ENABLE_FUSION) begin
+            instr1 = (word_addr == 8'hFF) ? NOP_INSTR : mem[next_word_addr];
+        end else begin
             instr1 = NOP_INSTR;
         end
     end

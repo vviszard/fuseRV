@@ -61,10 +61,12 @@ try {
 
     # 2. Elaborate with Top-Level Optimization Parameters
     Write-Host "[2/3] Elaborating snapshot (xelab)..." -ForegroundColor Yellow
+    $HexTag = if ($Hex -ne "") { [System.IO.Path]::GetFileNameWithoutExtension($Hex) } else { "nohex" }
+    $SnapName = "snap_${Top}_${HexTag}_SS${SilentStore}_NW${NarrowAlu}_FUS${Fusion}"
     $xelabArgs = @(
         "work.$Top",
         "-debug", "typical",
-        "-s", "sim_snap",
+        "-s", $SnapName,
         "--log", "$WorkDir/xelab.log"
     )
     if ($Top -eq "tb_rv32i") {
@@ -82,9 +84,11 @@ try {
 
     # 3. Run Simulation in Batch Mode
     Write-Host "[3/3] Running simulation (xsim)..." -ForegroundColor Yellow
+    $WdbFile = Join-Path $WorkDir "${SnapName}.wdb"
     $xsimArgs = @(
-        "sim_snap",
+        $SnapName,
         "-runall",
+        "--wdb", $WdbFile,
         "--log", "$WorkDir/xsim.log"
     )
     if ($Hex -ne "") {
