@@ -1,1 +1,0 @@
-"work.tb_units" -debug "typical" -s "snap_tb_units_nohex_SS0_NW0_FUS0" --log "D:\rv32i\rv32i_project\sim_work/xelab.log" 

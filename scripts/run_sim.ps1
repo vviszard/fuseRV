@@ -8,7 +8,7 @@
 
 param(
     [string]$Top         = "tb_rv32i",
-    [string]$TbFile      = "tb/tb_rv32i.sv",
+    [string]$TbFile      = "",
     [string]$Hex         = "",
     [int]$SilentStore    = 0,
     [int]$NarrowAlu      = 0,
@@ -17,6 +17,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+if ($TbFile -eq "") {
+    $TbFile = "tb/$Top.sv"
+}
 
 # Ensure we run from project root
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -49,7 +53,12 @@ try {
     $xvlogArgs = @(
         "--sv",
         "--work", "work",
-        "-f", "scripts/sim.f",
+        "-f", "scripts/sim.f"
+    )
+    if (Test-Path "tb/rv32i_assertions.sv") {
+        $xvlogArgs += "tb/rv32i_assertions.sv"
+    }
+    $xvlogArgs += @(
         $TbFile,
         "--log", "$WorkDir/xvlog.log"
     )

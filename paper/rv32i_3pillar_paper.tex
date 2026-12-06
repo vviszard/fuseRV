@@ -1,0 +1,282 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{microtype}
+\emergencystretch=2em
+\raggedbottom
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 2pt}
+
+\begin{document}
+
+\title{FuseRV: A Value-Aware Single-Cycle RV32I Processor with Hardware Macro-Op Fusion}
+
+\author{
+\IEEEauthorblockN{Vishwas Paliwal}
+\IEEEauthorblockA{\footnotesize \textit{Dept.\ of Electronics \& Comm.\ Engg.}\\
+\textit{Sagar Institute of Science and Technology}\\
+Bhopal, India}
+\and
+\IEEEauthorblockN{Mohammad Talha Khan}
+\IEEEauthorblockA{\footnotesize \textit{Dept.\ of Electronics \& Comm.\ Engg.}\\
+\textit{Sagar Institute of Science and Technology}\\
+Bhopal, India}
+\and
+\IEEEauthorblockN{Prof.\ Deepti Malviya (Guide)}
+\IEEEauthorblockA{\footnotesize \textit{Dept.\ of Electronics \& Comm.\ Engg.}\\
+\textit{Sagar Institute of Science and Technology}\\
+Bhopal, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Embedded scalar processors waste dynamic switching activity and fetch bandwidth on value-redundant data movement and multi-instruction RISC idioms. This paper presents \emph{FuseRV}, a parameterized 4\,KB single-cycle RV32I processor in SystemVerilog integrating three independent hardware pillars: (1) Silent Store Suppression (\texttt{ENABLE\_SILENT\_STORE}) and (2) Dynamic Narrow-Width Operand Gating (\texttt{ENABLE\_NARROW\_ALU}) to exploit value locality and curb redundant writes and upper-slice switching, paired with (3) Hardware Macro-Op Fusion (\texttt{ENABLE\_FUSION}) for single-cycle \texttt{LUI+ADDI} and \texttt{ADD+LW} retirement. Assertion-guarded regression across nine benchmarks---including a RISC-V GCC \texttt{-O2} control loop---and 6-seed constrained-random differential verification confirm zero architectural mismatches against the unmodified RV32I baseline. Out-of-context Artix-7 (\texttt{xc7a35tcsg324-1}) place-and-route and Vivado SAIF power annotation across four evaluated traces (\texttt{sparse\_stream.hex}, \texttt{crc32.hex}, \texttt{fusion.hex}, \texttt{c\_ctrl\_loop.hex}) show \texttt{fusion\_only} achieves a $1.28\times$ wall-clock speedup and $-15.6\%$ SAIF-annotated estimated dynamic energy reduction on \texttt{fusion.hex} while closing 50\,MHz timing at 56.10\,MHz; across those four traces, Distributed-RAM comparator and counter overhead prevents net FPGA energy savings under \texttt{power\_opt}. Moreover, \texttt{all\_combined} fails to close 50\,MHz timing on 4\,KB Artix-7 Distributed RAM ($\text{WNS} = -0.211$\,ns, 49.48\,MHz, 88 failing setup endpoints), making the Phase-2 5-stage pipeline required for physical timing closure rather than optional future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RISC-V, RV32I, FuseRV, Silent Store Suppression, Dynamic Narrow-Width Gating, Macro-Op Fusion, Post-Route SAIF, Artix-7, Microarchitectural Ablation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Open-standard RISC-V implementations provide a compact, toolchain-compatible instruction set baseline for embedded controllers and FPGA soft-core processors~\cite{harris2021,patterson2020,waterman2019}. While single-cycle RV32I cores offer deterministic control and minimal sequential state, they retire strictly one instruction per cycle and activate full 32-bit datapath and memory structures uniformly. Dynamic embedded execution traces, however, exhibit two structural inefficiencies:
+\begin{enumerate}
+    \item \textbf{Value locality and redundancy:} Control loops, sensor streams, and sorting kernels frequently process signed 16-bit quantities sign-extended to 32~bits~\cite{brooks1999} and repeatedly store values already resident in data memory~\cite{lepak2000}.
+    \item \textbf{Multi-instruction RISC idioms:} Standard load-store semantics split common operations across dependent adjacent pairs such as \texttt{LUI+ADDI} for 32-bit constant formation and \texttt{ADD+LW} for base-plus-index memory loads~\cite{celio2016}.
+\end{enumerate}
+
+Encoding these idioms through non-standard ISA extensions fragments compiler and binary compatibility. An orthogonal hardware approach preserves standard RV32I binary execution~\cite{waterman2019} while suppressing redundant switching/writes and retiring adjacent dependent pairs internally.
+
+This paper presents \emph{FuseRV}, a modular 9-file SystemVerilog RV32I core with parameterized 4\,KB instruction and data memories (\texttt{IMEM\_WORDS = 1024}, \texttt{DMEM\_WORDS = 1024}) and top-level ablation parameters (\texttt{ENABLE\_SILENT\_STORE}, \texttt{ENABLE\_NARROW\_ALU}, and \texttt{ENABLE\_FUSION}). Beyond functional simulation, we harden verification with clocked assertions and differential random testing, expand evaluation to nine benchmarks (including GCC~15.3.0 \texttt{-O2} C code), and perform Artix-7 post-route place-and-route and Vivado SAIF workload-annotated energy ablation~\cite{ug907} to separate true FPGA energy wins from ASIC-oriented trade-offs.
+
+\section{Literature Review}
+Structured control-path/datapath (CP/DP) partitioning forms the foundation of synthesizable RISC-V cores. Harris and Harris~\cite{harris2021} define the canonical modular split spanning program counter update, instruction fetch, register file access, immediate generation, ALU execution, data memory, and decode logic, while Patterson and Hennessy~\cite{patterson2020} formalize how single-cycle chaining through instruction memory, register read, ALU evaluation, and data memory access bounds achievable clock frequency. The ratified RISC-V Unprivileged ISA Specification~\cite{waterman2019} establishes exact 32-bit encodings, \texttt{x0} hardwiring, and signed arithmetic semantics that any microarchitectural optimization must preserve invisibly.
+
+To exploit value locality without compiler support, Brooks and Martonosi~\cite{brooks1999} showed that most dynamic integer operands fit inside narrow 16-bit signed bounds on wide ALUs, motivating dynamic narrow-width detection and upper-slice switching isolation. Complementary store value locality was characterized by Lepak and Lipasti~\cite{lepak2000}, who demonstrated that \emph{silent stores}---writes duplicating the resident word---account for a substantial fraction of dynamic stores and can be squashed prior to array writeback without altering architectural state.
+
+At the instruction stream level, Celio et al.~\cite{celio2016} established \emph{macro-op fusion} for RISC-V, showing that front-end detection of common two-instruction idioms (such as \texttt{LUI+ADDI} and indexed loads) recovers CISC-like instruction density while preserving clean RISC encodings. In the FPGA soft-core domain, frameworks such as Taiga~\cite{matthews2017} illustrate how LUT-to-routing ratios and Distributed-RAM/BRAM primitives strongly govern soft-core area and $f_{\max}$ trade-offs compared with custom ASIC designs, while AMD Vivado's power methodology (UG907)~\cite{ug907} highlights the necessity of SAIF switching-activity annotation rather than vector-less defaults when judging dynamic energy. Finally, classic pipelined datapath and hazard principles~\cite{patterson2020,hennessy2017} explain how multi-stage decoupling eliminates single-cycle critical chains. FuseRV integrates all three optimizations under unified elaboration toggles and subjects them to assertion-based verification and post-route SAIF energy characterization on Artix-7.
+
+\section{The FuseRV Microarchitecture}
+\subsection{Parameterized 4\,KB CP/DP Baseline Core}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fuserv_architecture.png}
+\caption{FuseRV single-cycle CP/DP microarchitecture showing all nine SystemVerilog modules, parameterized 4\,KB \texttt{imem}/\texttt{dmem} arrays, and parameter-gated hooks for Pillar~1 (\texttt{ENABLE\_SILENT\_STORE}), Pillar~2 (\texttt{ENABLE\_NARROW\_ALU}), and Pillar~3 (\texttt{ENABLE\_FUSION}).}
+\vspace{-4pt}
+\label{fig:fuserv_arch}
+\end{figure*}
+
+As illustrated in Fig.~\ref{fig:fuserv_arch}, \texttt{rv32i\_top.sv} instantiates nine SystemVerilog modules across cleanly separated control and data paths:
+\begin{itemize}
+    \item \textbf{Front-End \& State:} \texttt{pc\_reg.sv} (synchronous active-low reset, gated by \texttt{!halt\_flag}), \texttt{imem.sv} (parameterized \texttt{IMEM\_WORDS = 1024} words, 4\,KB spanning \texttt{0x0000\_0000}--\texttt{0x0000\_0FFC} indexed by \texttt{pc[\$clog2(IMEM\_WORDS)+1:2]}), and \texttt{regfile.sv} ($32 \times 32$-bit dual async read, sync write, \texttt{x0} hardwired to \texttt{0}).
+    \item \textbf{Execution \& Data Memory:} \texttt{imm\_gen.sv} (I, S, B, U, and J immediate extraction), \texttt{branch\_comp.sv} (dedicated \texttt{br\_eq}, \texttt{br\_lt}, \texttt{br\_ltu} comparators plus separate \texttt{pc\_target} adder so branch calculations never load the main ALU), \texttt{alu.sv}, and \texttt{dmem.sv} (\texttt{DMEM\_WORDS = 1024} words, 4\,KB, combinational read and synchronous write).
+    \item \textbf{Control Unit:} \texttt{control\_unit.sv} decodes all 31 base RV32I instructions~\cite{waterman2019} and drives next-PC (\texttt{pc\_src}) and 4-way writeback (\texttt{result\_src}) multiplexers.
+\end{itemize}
+
+\textbf{Register Pruning \& 65-FF Baseline Accounting:} \texttt{rv32i\_top} contains a halt latch (\texttt{halt\_flag}, $1$\,FF), program counter (\texttt{pc\_reg}, $32$\,FFs), and four 32-bit counters (\texttt{cnt\_cycles}, \texttt{cnt\_silent\_stores}, \texttt{cnt\_narrow\_ops}, \texttt{cnt\_fused\_ops}). When an optimization parameter is \texttt{0}, its counter increment condition \texttt{if (ENABLE\_* \&\& *\_hit)} evaluates statically false, so the register resets to \texttt{0}, constant-propagates, and is pruned during elaboration. Consequently, \texttt{baseline (0,0,0)} synthesizes \textbf{65\,FFs} ($32\,\text{PC} + 32\,\text{cnt\_cycles} + 1\,\text{halt\_flag}$), while enabling Pillar~1+2 (\texttt{power\_opt}), Pillar~3 (\texttt{fusion\_only}), or all pillars (\texttt{all\_combined}) adds exactly $+64$, $+32$, or $+96$\,FFs ($129$, $97$, and $161$\,FFs, respectively).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/pillar_mechanisms.png}
+\caption{Micro-mechanism schematics for the three parameter-gated pillars: (a) Pillar~1 pre-edge silent store comparator gating Distributed-RAM \texttt{RAMS64E/WE}, (b) Pillar~2 narrow-width operand detector with upper-slice \texttt{16'h0000} gating and same-cycle \texttt{ovf16} fallback, and (c) Pillar~3 dual-word \texttt{instr0}/\texttt{instr1} \texttt{LUI+ADDI} and \texttt{ADD+LW} fusion with \texttt{PC+8} progression.}
+\vspace{-4pt}
+\label{fig:pillar_mech}
+\end{figure*}
+
+\subsection{Three Parameter-Gated Pillars and Design Caveats}
+Fig.~\ref{fig:pillar_mech} details the internal RTL mechanics of the three pillars together with essential architectural and portability constraints:
+
+\subsubsection{Pillar 1 --- Silent Store Suppression (\texttt{ENABLE\_SILENT\_STORE})}
+In \texttt{dmem.sv} (Fig.~\ref{fig:pillar_mech}a), combinational read data \texttt{read\_data = mem[word\_addr]} is compared against \texttt{write\_data} before the rising clock edge whenever \texttt{mem\_write} is high:
+\begin{equation}
+\begin{split}\text{silent\_store\_hit} ={}& \texttt{ENABLE\_SILENT\_STORE} \land \texttt{mem\_write} \\
+&\land (\texttt{read\_data} == \texttt{write\_data}) \land (\texttt{addr} \neq \texttt{32'h0000\_00FC}).\end{split}
+\end{equation}
+On a match, \texttt{eff\_we} is gated to \texttt{1'b0} and \texttt{cnt\_silent\_stores} increments. \emph{Architectural/Portability Caveats:} Address \texttt{0x0000\_00FC} is a reserved simulation halt-sentinel address (executing \texttt{SW} of \texttt{32'd1} latches \texttt{halt\_flag}); all remaining \texttt{dmem} space is assumed side-effect-free RAM, excluding memory-mapped I/O (MMIO) peripherals where duplicate stores must still trigger hardware side effects. Furthermore, pre-edge comparison relies on FPGA Distributed RAM (\texttt{RAMS64E}) asynchronous read semantics with stable \texttt{addr} and \texttt{write\_data} prior to \texttt{posedge clk}; porting to synchronous Block RAM (BRAM) would add a cycle of read latency or require an auxiliary value cache.
+
+\subsubsection{Pillar 2 --- Dynamic Narrow-Width Gating (\texttt{ENABLE\_NARROW\_ALU})}
+In \texttt{alu.sv} (Fig.~\ref{fig:pillar_mech}b), signed 16-bit operand locality is checked on every cycle via $N(x) = (x[31:16] == \{16\{x[15]\}\})$. When both operands satisfy $N(\texttt{a}) \land N(\texttt{b})$ on \texttt{ADD}, \texttt{SUB}, \texttt{AND}, \texttt{OR}, or \texttt{XOR}, upper-slice inputs \texttt{a\_eff[31:16]} and \texttt{b\_eff[31:16]} are clamped to \texttt{16'h0000}. Logical instructions evaluate 16-bit \texttt{lo16} and sign-extend bit~15; arithmetic instructions form the 17-bit signed result \texttt{res17 = \{a[15],a[15:0]\} +/- \{b[15],b[15:0]\}} and check \texttt{ovf16 = (res17[16] != res17[15])}. If \texttt{!ovf16}, bit~15 sign-extends and \texttt{narrow\_op\_hit} asserts; if \texttt{ovf16} holds (e.g., $32767+1$), the exact 32-bit extension \texttt{\{\{15\{res17[16]\}\},res17\}} completes in the same cycle with \texttt{narrow\_op\_hit = 1'b0}. \emph{Attribution Caveat:} Because \texttt{control\_unit.sv} keeps \texttt{alu\_ctrl} at \texttt{ALU\_ADD} by default during non-R/I cycles (\texttt{LW}, \texttt{SW}, and branches), \texttt{cnt\_narrow\_ops} counts all dynamic cycles executing narrow \texttt{ADD}-default address/idle paths in addition to explicit narrow ALU operations.
+
+\subsubsection{Pillar 3 --- Hardware Macro-Op Fusion (\texttt{ENABLE\_FUSION})}
+In \texttt{imem.sv} and \texttt{control\_unit.sv} (Fig.~\ref{fig:pillar_mech}c), enabling fusion reads \texttt{instr0} at \texttt{word\_addr} and \texttt{instr1} at \texttt{word\_addr + 1}, clamping \texttt{instr1} to NOP (\texttt{32'h0000\_0013}) when \texttt{rv32i\_top} asserts \texttt{is\_last\_word} (\texttt{word\_addr == IMEM\_WORDS - 1}). Fusion triggers only when \texttt{!is\_last\_word}, \texttt{rd0 != 5'd0}, \texttt{rd0 == rd1}, and \texttt{rs1\_1 == rd0} for: (1) \texttt{LUI+ADDI}, adding \texttt{imm\_ext} and \texttt{imm1\_ext\_i} in \texttt{u\_alu}, and (2) \texttt{ADD+LW} with \texttt{imm12\_1 == 12'd0}, computing \texttt{rs1\_0 + rs2\_0} in \texttt{u\_alu} and latching the loaded word directly to \texttt{rd0} via \texttt{WB\_MEM}. Both pairs advance \texttt{pc\_src} to \texttt{PC\_PLUS8} (\texttt{pc + 8}) and increment \texttt{cnt\_fused\_ops}. \emph{Architectural/Portability Caveats:} Fusion assumes a non-interruptible, exception-free execution model (avoiding mid-pair imprecise trap state), static instruction memory (no self-modifying code), and asynchronous dual-word LUTRAM IMEM; migrating IMEM to synchronous BRAM would require genuine dual-port read or odd/even memory banking across \texttt{PC} and \texttt{PC+4}. Excluding \texttt{rd0 == x0} is a deliberate conservative choice so dead writes cannot inflate \texttt{cnt\_fused\_ops}.
+
+\section{Verification \& Experimental Results}
+To avoid ambiguity with the baseline core's fixed retirement rate of one instruction per cycle, we measure performance via \textbf{Effective Macro-Op Throughput}---defined as original RV32I architectural instructions retired per clock cycle ($I_{\text{orig}} / \text{Cycles}$)---and report all wall-clock speedups relative to the unmodified \texttt{baseline (0,0,0)} core at its routed clock period.
+
+\subsection{Verification Hardening: Assertions \& Constrained-Random Differential Testing}
+All RTL verification was conducted in Vivado \texttt{xsim} v2026.2 with zero compilation or elaboration warnings across three layers:
+\begin{enumerate}
+    \item \textbf{Directed Unit Suite (\texttt{tb\_units.sv}):} Validates module-level behavior including \texttt{x0} immutability, all immediate sign extensions, 16-bit narrow-ALU hits and signed overflow fallbacks ($32767+1$, $-32768-1$), silent store suppression versus \texttt{0x0000\_00FC} exclusion, legacy 1\,KB cross-boundary fetch at word~255 (\texttt{0x0000\_03FC}), 4\,KB boundary clamping at word~1023 (\texttt{0x0000\_0FFC}), and non-fusible lookalikes.
+    \item \textbf{Clocked Monitor (\texttt{rv32i\_assertions.sv}):} Checks six invariants every rising clock edge when \texttt{rst\_n == 1}: \texttt{x0 == 0}; post-halt \texttt{regfile\_we == 0}, \texttt{dmem\_we == 0}, and frozen \texttt{pc}/counters across three post-halt cycles; \texttt{0x0000\_00FC} sentinel non-suppression; silent-store \texttt{eff\_we == 0} and data equality; narrow-ALU sign-extension invariant \texttt{result[31:16] == \{16\{result[15]\}\}}; and fusion legality (\texttt{!is\_last\_word}, \texttt{rd0 != 0}, \texttt{rd0 == rd1 == rs1\_1}) with verified \texttt{pc + 8} progression.
+    \item \textbf{6-Seed Differential Testbench (\texttt{tb\_diff\_rand.sv}):} Runs \texttt{dut\_base (0,0,0)} and assertion-monitored \texttt{dut\_opt (1,1,1)} in lockstep over six deterministic Xorshift32 programs (1,428 static instructions mixing narrow/wide ALU ops, overflow boundaries, repeated stores, fusible pairs, lookalikes, and forward branches). Across all six seeds, \texttt{dut\_opt} lowers dynamic cycles from 1,361 to 1,128 ($-17.1\%$, Effective Macro-Op Throughput $= 1.207$) while triggering 137 silent stores, 697 narrow ops, and 233 fused macro-ops with \textbf{0 mismatches} across all 32 architectural registers and 1,024 DMEM words.
+\end{enumerate}
+
+\subsection{Nine-Benchmark Full-Core Ablation}
+To evaluate realistic application diversity beyond small kernels, we expanded the suite to nine RV32I benchmarks: the original four (\texttt{smoke.hex}, \texttt{fib.hex}, \texttt{sort.hex}, \texttt{fusion.hex}), four realistic assembly kernels (\texttt{crc32.hex} implementing IEEE~802.3 \texttt{0xEDB88320} CRC-32; \texttt{fir\_filter.hex} implementing a 6-tap 1D convolution; \texttt{bsearch.hex} running 32-element binary search across hit/miss keys; and \texttt{sparse\_stream.hex} modeling a 10-pass 32-channel sparse sensor stream), plus a compiled bare-metal C kernel (\texttt{c\_ctrl\_loop.hex}) built using RISC-V GCC~15.3.0 (\texttt{-march=rv32i -mabi=ilp32 -O2 -nostdlib}).
+
+\begin{table*}[!t]
+\centering
+\caption{Vivado \texttt{xsim} v2026.2 Nine-Benchmark Ablation Across All Four Configurations (All 36 Core Runs + Unit/Diff Tests Pass, 0 Warnings)}
+\label{tab:bench_9}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Base (0,0,0)} & \multicolumn{3}{c}{\textbf{\texttt{power\_opt} (1,1,0)}} & \multicolumn{2}{c}{\textbf{\texttt{fusion\_only} (0,0,1)}} & \multicolumn{3}{c}{\textbf{\texttt{all\_combined} (1,1,1)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+ & \textbf{Cycles} & \textbf{Cycles} & \textbf{Silent St.} & \textbf{Narrow (\%)} & \textbf{Cycles} & \textbf{Fused} & \textbf{Cycles} & \textbf{Narrow (\%)} & \textbf{Eff.\ Throughput} \\
+\midrule
+\texttt{smoke.hex}         & 73    & 73    & 1   & 60 (82.2\%)   & 73    & 0   & 73    & 60 (82.2\%)   & 1.000 \\
+\texttt{fib.hex}           & 112   & 112   & 1   & 112 (100.0\%) & 112   & 0   & 112   & 112 (100.0\%) & 1.000 \\
+\texttt{sort.hex}          & 523   & 523   & 35  & 523 (100.0\%) & 523   & 0   & 523   & 523 (100.0\%) & 1.000 \\
+\texttt{fusion.hex}        & 74    & 74    & 0   & 59 (79.7\%)   & 56    & 18  & 56    & 41 (73.2\%)   & 1.321 \\
+\texttt{crc32.hex}         & 2,965 & 2,965 & 0   & 1,656 (55.9\%)& 2,932 & 33  & 2,932 & 1,623 (55.4\%)& 1.011 \\
+\texttt{fir\_filter.hex}   & 2,712 & 2,712 & 0   & 1,635 (60.3\%)& 2,640 & 72  & 2,640 & 1,563 (59.2\%)& 1.027 \\
+\texttt{bsearch.hex}       & 581   & 581   & 2   & 434 (74.7\%)  & 511   & 70  & 511   & 364 (71.2\%)  & 1.137 \\
+\texttt{sparse\_stream.hex}& 4,612 & 4,612 & 280 & 4,151 (90.0\%)& 4,220 & 392 & 4,220 & 3,759 (89.1\%)& 1.093 \\
+\texttt{c\_ctrl\_loop.hex} & 773   & 773   & 2   & 506 (65.5\%)  & 772   & 1   & 772   & 505 (65.4\%)  & 1.001 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/benchmark_gains.png}
+\caption{Nine-benchmark verification results under \texttt{all\_combined (1,1,1)}: (a) Effective Macro-Op Throughput across all nine workloads (highlighting GCC \texttt{-O2} \texttt{c\_ctrl\_loop.hex}), and (b) dynamic Narrow-ALU coverage ($55.4\%\text{--}100.0\%$) annotated with key Silent Store suppression counts.}
+\vspace{-4pt}
+\label{fig:benchmark_gains}
+\end{figure*}
+
+Table~\ref{tab:bench_9} and Fig.~\ref{fig:benchmark_gains} summarize all 38 simulation passes (36 full-core benchmark runs plus \texttt{tb\_units} and \texttt{tb\_diff\_rand}). Narrow-ALU coverage now spans a realistic \textbf{55.4\%--100.0\%} spread under \texttt{all\_combined}: bit-intensive \texttt{crc32.hex} drops narrow coverage to 55.4\% because 32-bit polynomial shifts and masks routinely activate upper halfwords, and GCC \texttt{-O2} \texttt{c\_ctrl\_loop.hex} triggers 65.4\% narrow operations alongside 2 silent stores, while \texttt{sparse\_stream.hex} suppresses \textbf{280 silent stores} (65.7\% of all dynamic writes) and fuses \textbf{392 macro-ops} ($1.093$ Effective Macro-Op Throughput). Crucially, macro-op fusion gains are workload- and compiler-scheduling-dependent: GCC~15.3.0 \texttt{-O2} schedules independent instructions between pointer setup and load in \texttt{c\_ctrl\_loop.hex}, yielding only 1 static \texttt{LUI+ADDI} fusion (1.001 Effective Macro-Op Throughput) compared to hand-scheduled \texttt{fusion.hex} (1.321) and \texttt{bsearch.hex} (1.137).
+
+\subsection{Artix-7 Post-Route Implementation Ablation}
+\begin{table*}[!t]
+\centering
+\caption{Artix-7 (\texttt{xc7a35tcsg324-1}) Post-Route Out-of-Context Implementation Summary (4\,KB Memory, 20.000\,ns / 50\,MHz Constraint)}
+\label{tab:post_route}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Slice LUTs (Logic + DistRAM)} & \textbf{FFs} & \textbf{WNS (ns)} & \textbf{WHS (ns)} & \textbf{Fail (Setup/Hold)} & \textbf{Routed $f_{\max}$ (MHz)} & \textbf{Data Path (Logic / Route)} \\
+\midrule
+\texttt{baseline} (0,0,0)      & 1,414 (858 + 556)   & 65  & $+2.738$ & $+0.231$ & 0 / 0  & 57.93 & 14 lvls, 17.003\,ns (17.0\% / 83.0\%) \\
+\texttt{power\_opt} (1,1,0)    & 1,543 (987 + 556)   & 129 & $+0.669$ & $+0.231$ & 0 / 0  & 51.73 & 16 lvls, 18.714\,ns (21.6\% / 78.5\%) \\
+\texttt{fusion\_only} (0,0,1)  & 1,492 (936 + 556)   & 97  & $+2.174$ & $+0.231$ & 0 / 0  & 56.10 & 15 lvls, 17.493\,ns (16.2\% / 83.8\%) \\
+\texttt{all\_combined} (1,1,1) & 1,701 (1,145 + 556) & 161 & $\mathbf{-0.211}$ & $+0.231$ & \textbf{88 / 0} & \textbf{49.48} & 19 lvls, 19.594\,ns (20.2\% / 79.8\%) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Out-of-context batch implementation (\texttt{synth\_design -mode out\_of\_context}, \texttt{opt\_design}, \texttt{place\_design}, and \texttt{route\_design}) was run in Vivado v2026.2 targeting Artix-7 (\texttt{xc7a35tcsg324-1}) with \texttt{IMEM\_INIT\_FILE = programs/fusion.hex} and a 20.000\,ns (50\,MHz) constraint. Note that the routed critical period $T_{\min} = 20.000 - \text{WNS}$ (e.g., $17.262$\,ns on \texttt{baseline}) includes clock uncertainty, skew, and register setup time ($t_{\text{su}}$) in addition to the reported data-path delay ($17.003$\,ns). Table~\ref{tab:post_route} reveals the physical impact of scaling Distributed RAM to 4\,KB: \texttt{imem}/\texttt{dmem}/\texttt{regfile} consume 556 DistRAM LUTs alongside 256 \texttt{MUXF7} and 128 \texttt{MUXF8} primitives (0~BRAMs, 0~DSPs). Consequently, interconnect delay accounts for \textbf{78.5\%--83.8\%} of post-route critical-path delay. Zero hold violations occur across all builds ($\text{WHS} = +0.231$\,ns). While \texttt{baseline} ($57.93$\,MHz), \texttt{power\_opt} ($51.73$\,MHz), and \texttt{fusion\_only} ($56.10$\,MHz) close timing cleanly, \texttt{all\_combined} \textbf{fails to close 50\,MHz timing} on 4\,KB Artix-7 Distributed RAM ($\text{WNS} = -0.211$\,ns, $49.48$\,MHz, 88 failing setup endpoints across a 19-level, $19.594$\,ns path), making our Phase-2 5-stage pipeline required for physical timing closure rather than optional future work.
+
+\subsection{SAIF Workload-Annotated Power \& Honest FPGA vs.\ ASIC Trade-Offs}
+To move beyond vector-less defaults~\cite{ug907}, we exported full \texttt{xsim} SAIF traces under \texttt{/tb\_rv32i/dut/*} for four representative workloads (\texttt{sparse\_stream.hex}, \texttt{crc32.hex}, \texttt{fusion.hex}, \texttt{c\_ctrl\_loop.hex}) across all four routed checkpoints (16 runs total) and evaluated SAIF-annotated estimated dynamic energy $E_{\text{dyn}} = P_{\text{dyn}} \times T_{\text{exec}}$, where $T_{\text{exec}} = \text{Cycles} \times (20.000 - \text{WNS})$. All four workload SAIF traces per configuration are annotated onto the same routed out-of-context netlist (synthesized with \texttt{IMEM\_INIT\_FILE = programs/fusion.hex}), isolating switching-activity differences across an identical physical implementation. Device static leakage remains 68.0\,mW (0.068\,W) across all runs; Vivado reports \textit{Medium} confidence with hierarchical RTL-to-post-route net match rates of 11\% (\texttt{241/2229} nets, \texttt{baseline}), 12\% (\texttt{304/2564}, \texttt{power\_opt}), 14\% (\texttt{349/2440}, \texttt{fusion\_only}), and 15\% (\texttt{413/2767}, \texttt{all\_combined}), while LUT-internal switching is probabilistically propagated.
+
+\begin{table*}[!t]
+\centering
+\caption{SAIF-Annotated Artix-7 Post-Route Power, Routed Wall-Clock Time $T_{\text{exec}}$, and Dynamic Energy $E_{\text{dyn}}$}
+\label{tab:saif_energy}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Config} & \textbf{Cycles} & \textbf{SAIF Match / Conf.} & \textbf{Total (mW)} & \textbf{$P_{\text{dyn}}$ (mW)} & \textbf{$T_{\text{exec}}$ (ns)} & \textbf{$E_{\text{dyn}}$ (nJ) vs.\ Base} \\
+\midrule
+\texttt{sparse\_stream.hex} & \texttt{baseline}     & 4,612 & 11\% / Medium & 97.0  & 28.0 & 79,612.34 & 2,229.15 (1.00$\times$) \\
+                            & \texttt{power\_opt}   & 4,612 & 12\% / Medium & 99.0  & 30.0 & 89,154.57 & 2,674.64 ($+20.0\%$) \\
+                            & \texttt{fusion\_only} & 4,220 & 14\% / Medium & 98.0  & 29.0 & \textbf{75,225.72} & \textbf{2,181.55 ($\mathbf{-2.1\%}$)} \\
+                            & \texttt{all\_combined}& 4,220 & 15\% / Medium & 105.0 & 36.0 & 85,290.42 & 3,070.46 ($+37.7\%$) \\
+\midrule
+\texttt{crc32.hex}          & \texttt{baseline}     & 2,965 & 11\% / Medium & 99.0  & 30.0 & \textbf{51,181.83} & \textbf{1,535.45 (1.00$\times$)} \\
+                            & \texttt{power\_opt}   & 2,965 & 12\% / Medium & 101.0 & 33.0 & 57,316.42 & 1,891.44 ($+23.2\%$) \\
+                            & \texttt{fusion\_only} & 2,932 & 14\% / Medium & 103.0 & 35.0 & 52,265.83 & 1,829.30 ($+19.1\%$) \\
+                            & \texttt{all\_combined}& 2,932 & 15\% / Medium & 112.0 & 44.0 & 59,258.65 & 2,607.38 ($+69.8\%$) \\
+\midrule
+\texttt{fusion.hex}         & \texttt{baseline}     & 74    & 11\% / Medium & 93.0  & 25.0 & 1,277.39  & 31.93 (1.00$\times$) \\
+                            & \texttt{power\_opt}   & 74    & 12\% / Medium & 95.0  & 27.0 & 1,430.49  & 38.62 ($+21.0\%$) \\
+                            & \texttt{fusion\_only} & 56    & 14\% / Medium & 95.0  & 27.0 & \textbf{998.26} & \textbf{26.95 ($\mathbf{-15.6\%}$)} \\
+                            & \texttt{all\_combined}& 56    & 15\% / Medium & 102.0 & 34.0 & 1,131.82  & 38.48 ($+20.5\%$) \\
+\midrule
+\texttt{c\_ctrl\_loop.hex}  & \texttt{baseline}     & 773   & 11\% / Medium & 108.0 & 39.0 & \textbf{13,343.53} & \textbf{520.40 (1.00$\times$)} \\
+                            & \texttt{power\_opt}   & 773   & 12\% / Medium & 112.0 & 43.0 & 14,942.86 & 642.54 ($+23.5\%$) \\
+                            & \texttt{fusion\_only} & 772   & 14\% / Medium & 109.0 & 40.0 & 13,761.67 & 550.47 ($+5.8\%$) \\
+                            & \texttt{all\_combined}& 772   & 15\% / Medium & 119.0 & 51.0 & 15,602.89 & 795.75 ($+52.9\%$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/post_route_ablation.png}
+\caption{Post-route Artix-7 (\texttt{xc7a35tcsg324-1}) design-space characterization: (a) Slice LUT area vs.\ routed $f_{\max}$ against the 50\,MHz constraint (highlighting \texttt{all\_combined}'s $\text{WNS} = -0.211$\,ns at 49.48\,MHz), and (b) SAIF-annotated normalized dynamic energy $E_{\text{dyn}}$ across four representative traces showing \texttt{fusion\_only} gains of $-15.6\%$ (\texttt{fusion.hex}) and $-2.1\%$ (\texttt{sparse\_stream.hex}).}
+\vspace{-4pt}
+\label{fig:post_route_ablation}
+\end{figure*}
+
+Table~\ref{tab:saif_energy} and Fig.~\ref{fig:post_route_ablation} expose a crucial hardware truth:
+\begin{itemize}
+    \item \textbf{Workload- and Routed-Frequency-Dependent Wins:} On fusion-bearing code, \texttt{fusion\_only} cuts execution time sufficiently to overcome its $+1$--$+2$\,mW dynamic power delta, reducing $T_{\text{exec}}$ and $E_{\text{dyn}}$ by \textbf{$1.28\times$} / \textbf{$-15.6\%$} ($31.93 \to 26.95$\,nJ) on \texttt{fusion.hex} and \textbf{$1.06\times$} / \textbf{$-2.1\%$} ($2,229.15 \to 2,181.55$\,nJ) on \texttt{sparse\_stream.hex}. Conversely, on low-fusion traces, \texttt{fusion\_only} increases $T_{\text{exec}}$ and $E_{\text{dyn}}$ (\texttt{crc32.hex} $+19.1\%$, \texttt{c\_ctrl\_loop.hex} $+5.8\%$) because its lower routed $f_{\max}$ ($56.10$\,MHz vs.\ $57.93$\,MHz) and $+1$--$+5$\,mW dynamic power delta outweigh minimal cycle savings.
+    \item \textbf{Why \texttt{power\_opt} Adds FPGA Dynamic Power:} On Artix-7, 4\,KB \texttt{dmem} synthesizes to 556 LUTs of Distributed RAM (\texttt{RAMS64E}) rather than high-capacitance SRAM arrays. Suppressing \texttt{RAMS64E/WE} saves under $1$\,mW, whereas adding the 32-bit \texttt{read\_data == write\_data} comparator, narrow-ALU sign-extension muxes ($+129$ logic LUTs), and 64--96 instrumentation counter FFs adds $2$--$4$\,mW of routing and LUT capacitance under \texttt{power\_opt} ($+9$ to $+14$\,mW in \texttt{all\_combined}). Moreover, lengthening $T_{\min}$ increases total $E_{\text{dyn}} = P_{\text{dyn}} \times T_{\text{exec}}$. By contrast, in custom ASIC SRAM (where bitline precharge and write-driver energy dominate array dynamic power~\cite{lepak2000}) and custom clock-gated datapaths without diagnostic counters, the same 65.7\% store suppression and 55\%--100\% upper-slice isolation would directly translate into net array energy savings.
+\end{itemize}
+
+\subsection{Limitations \& Threats to Validity}
+Five methodological boundaries frame these results:
+\begin{enumerate}
+    \item \textbf{Single-Cycle Frequency Ceiling:} Combining all three pillars over 4\,KB Distributed RAM violates the 50\,MHz constraint on Artix-7 ($\text{WNS} = -0.211$\,ns, 49.48\,MHz, 88 failing endpoints), with $\sim$80\% of delay residing in DistRAM routing/mux trees.
+    \item \textbf{LUTRAM-to-BRAM Portability:} Asynchronous pre-edge reads in \texttt{dmem} (silent-store comparison) and dual-word combinational fetch in \texttt{imem} require FPGA Distributed RAM; migrating to synchronous BRAM requires dual-porting, banking, or pipelined read stages.
+    \item \textbf{Minimal Embedded System Scope:} FuseRV omits instruction/data caches, interrupts, exceptions, CSRs, and arbitrary MMIO side effects outside the single \texttt{0x0000\_00FC} simulation sentinel.
+    \item \textbf{Out-of-Context Timing Scope:} Implementation used \texttt{synth\_design -mode out\_of\_context}, excluding board I/O buffer (IOB) delays and package pin constraints~\cite{matthews2017}.
+    \item \textbf{SAIF Net-Match Granularity:} Vivado's RTL SAIF flow matched 11\%--15\% of post-route hierarchical nets (241/2229 to 413/2767) at \textit{Medium} confidence, relying on probabilistic propagation inside packed LUT6 cells~\cite{ug907}.
+\end{enumerate}
+
+\section{Conclusion \& Phase-2 Roadmap}
+This work presented \emph{FuseRV}, a parameterized 4\,KB SystemVerilog RV32I single-cycle processor unifying Silent Store Suppression, Dynamic Narrow-Width Operand Gating, and Hardware Macro-Op Fusion. Verification hardening via clocked immediate assertions and 6-seed constrained-random differential testing (0 architectural mismatches over 1,428 static instructions) alongside nine benchmarks (including GCC~15.3.0 \texttt{-O2} C) confirmed exact RV32I equivalence across 38 simulation runs (36 full-core benchmark runs plus \texttt{tb\_units} and \texttt{tb\_diff\_rand}). On \texttt{c\_ctrl\_loop.hex}, GCC~15.3.0 \texttt{-O2} schedules independent instructions between pointer setup and load, confirming that macro-op fusion gains are workload- and compiler-scheduling-dependent ($1.001$ Effective Macro-Op Throughput vs.\ $1.321$ on hand-scheduled \texttt{fusion.hex}). On Artix-7 \texttt{xc7a35tcsg324-1} across the four SAIF-evaluated traces (\texttt{sparse\_stream.hex}, \texttt{crc32.hex}, \texttt{fusion.hex}, \texttt{c\_ctrl\_loop.hex}), \texttt{fusion\_only} achieved $1.28\times$ post-route speedup and $-15.6\%$ SAIF-annotated estimated dynamic energy reduction on \texttt{fusion.hex} ($56.10$\,MHz). Conversely, \texttt{all\_combined} fails to close 50\,MHz timing on 4\,KB Artix-7 Distributed RAM ($\text{WNS} = -0.211$\,ns, $49.48$\,MHz, 19 logic levels, 88 failing setup endpoints).
+
+Consequently, refactoring FuseRV into a classic 5-stage pipeline (\texttt{IF}--\texttt{ID}--\texttt{EX}--\texttt{MEM}--\texttt{WB})~\cite{patterson2020,hennessy2017} in Phase~2 is required for physical 50\,MHz timing closure rather than optional future work, confining each optimization cleanly to a single stage:
+\begin{itemize}
+    \item \textbf{\texttt{IF}/\texttt{ID} Stage (Macro-Op Fusion):} Restrict dual-instruction fetch and \texttt{LUI+ADDI}/\texttt{ADD+LW} detection cleanly to decode with hazard/stall control.
+    \item \textbf{\texttt{EX} Stage (Narrow-Width ALU Gating):} Isolate upper-slice operand gating and 17-bit overflow recovery behind \texttt{ID}/\texttt{EX} pipeline registers and forwarding paths.
+    \item \textbf{\texttt{MEM} Stage (Silent Store Suppression):} Confine pre-edge memory compare-\texttt{WE} gating to \texttt{MEM}, decoupling long Distributed-RAM routing nets from instruction fetch and ALU logic and enabling synchronous BRAM migration.
+\end{itemize}
+
+\textbf{Artifact Availability:} All SystemVerilog RTL modules, clocked assertions (\texttt{rv32i\_assertions.sv}), and verification benches (6-seed \texttt{tb\_diff\_rand} and all nine benchmarks) are archived in the project repository (\url{https://github.com/vviszard}) alongside build scripts. Complete Vivado \texttt{xsim} simulation logs, SAIF switching-activity traces, and Artix-7 post-route reports are also included to enable full reproducibility.
+
+\begin{thebibliography}{9}
+
+\bibitem{harris2021}
+S.~L. Harris and D.~M. Harris, \emph{Digital Design and Computer Architecture: RISC-V Edition}. Cambridge, MA, USA: Morgan Kaufmann, 2021.
+
+\bibitem{patterson2020}
+D.~A. Patterson and J.~L. Hennessy, \emph{Computer Organization and Design RISC-V Edition: The Hardware/Software Interface}, 2nd~ed. Cambridge, MA, USA: Morgan Kaufmann, 2020.
+
+\bibitem{waterman2019}
+A.~Waterman and K.~Asanovi\'c, Eds., \emph{The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA}, Document Version 20191213, RISC-V Foundation, Dec. 2019.
+
+\bibitem{brooks1999}
+D.~Brooks and M.~Martonosi, ``Dynamically exploiting narrow width operands to improve processor power and performance,'' in \emph{Proc. 5th Int. Symp. High-Performance Computer Architecture (HPCA)}, Jan. 1999, pp. 13--22.
+
+\bibitem{lepak2000}
+K.~M. Lepak and M.~H. Lipasti, ``On the value locality of store instructions,'' in \emph{Proc. 27th Annu. Int. Symp. Computer Architecture (ISCA)}, May 2000.
+
+\bibitem{celio2016}
+C.~Celio, P.~Dabbelt, D.~A. Patterson, and K.~Asanovi\'c, ``The renewed case for the reduced instruction set computer: Avoiding ISA bloat with macro-op fusion for RISC-V,'' EECS Dept., Univ. of California, Berkeley, Tech. Rep. UCB/EECS-2016-130, Jul. 2016.
+
+\bibitem{matthews2017}
+E.~Matthews and L.~Shannon, ``TAIGA: A new RISC-V soft-processor framework enabling high performance CPU architectural features,'' in \emph{Proc. 27th Int. Conf. Field Programmable Logic and Applications (FPL)}, Sep. 2017, pp. 1--4.
+
+\bibitem{hennessy2017}
+J.~L. Hennessy and D.~A. Patterson, \emph{Computer Architecture: A Quantitative Approach}, 6th~ed. Cambridge, MA, USA: Morgan Kaufmann, 2017.
+
+\bibitem{ug907}
+AMD Inc., \emph{Vivado Design Suite User Guide: Power Analysis and Optimization (UG907)}, San Jose, CA, USA, 2026.
+
+\end{thebibliography}
+
+\end{document}

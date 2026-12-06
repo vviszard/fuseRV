@@ -1,7 +1,8 @@
 `timescale 1ns/1ps
 
 module dmem #(
-    parameter bit ENABLE_SILENT_STORE = 1'b0
+    parameter bit ENABLE_SILENT_STORE = 1'b0,
+    parameter int DMEM_WORDS          = 1024
 ) (
     input  logic        clk,
     input  logic        mem_write,
@@ -12,18 +13,19 @@ module dmem #(
 );
 
     localparam logic [31:0] HALT_SENTINEL_ADDR = 32'h0000_00FC;
+    localparam int          ADDR_W             = $clog2(DMEM_WORDS);
 
-    logic [31:0] mem [0:255];
-    logic [7:0]  word_addr;
-    logic        eff_we;
+    logic [31:0]       mem [0:DMEM_WORDS-1];
+    logic [ADDR_W-1:0] word_addr;
+    logic              eff_we;
 
     initial begin
-        for (int i = 0; i < 256; i = i + 1) begin
+        for (int i = 0; i < DMEM_WORDS; i = i + 1) begin
             mem[i] = 32'h0000_0000;
         end
     end
 
-    assign word_addr = addr[9:2];
+    assign word_addr = addr[ADDR_W+1:2];
     assign read_data = mem[word_addr];
 
     // Phase 3: Silent Store Suppression (gated by ENABLE_SILENT_STORE)

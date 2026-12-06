@@ -1,0 +1,22 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/pc_reg.sv" into library work
+INFO: [VRFC 10-311] analyzing module pc_reg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/imem.sv" into library work
+INFO: [VRFC 10-311] analyzing module imem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/regfile.sv" into library work
+INFO: [VRFC 10-311] analyzing module regfile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/imm_gen.sv" into library work
+INFO: [VRFC 10-311] analyzing module imm_gen
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/alu.sv" into library work
+INFO: [VRFC 10-311] analyzing module alu
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/branch_comp.sv" into library work
+INFO: [VRFC 10-311] analyzing module branch_comp
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/dmem.sv" into library work
+INFO: [VRFC 10-311] analyzing module dmem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/control_unit.sv" into library work
+INFO: [VRFC 10-311] analyzing module control_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/rtl/rv32i_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32i_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/tb/rv32i_assertions.sv" into library work
+INFO: [VRFC 10-311] analyzing module rv32i_assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/rv32i/rv32i_project/tb/tb_rv32i.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_rv32i

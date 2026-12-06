@@ -1,9 +1,27 @@
 `timescale 1ns/1ps
 
+`ifdef SAIF_ENABLE_SS
+    `define DEF_SS 1'b1
+`else
+    `define DEF_SS 1'b0
+`endif
+`ifdef SAIF_ENABLE_NW
+    `define DEF_NW 1'b1
+`else
+    `define DEF_NW 1'b0
+`endif
+`ifdef SAIF_ENABLE_FUS
+    `define DEF_FUS 1'b1
+`else
+    `define DEF_FUS 1'b0
+`endif
+
 module tb_rv32i #(
-    parameter bit ENABLE_SILENT_STORE = 1'b0,
-    parameter bit ENABLE_NARROW_ALU   = 1'b0,
-    parameter bit ENABLE_FUSION       = 1'b0
+    parameter bit ENABLE_SILENT_STORE = `DEF_SS,
+    parameter bit ENABLE_NARROW_ALU   = `DEF_NW,
+    parameter bit ENABLE_FUSION       = `DEF_FUS,
+    parameter int IMEM_WORDS          = 1024,
+    parameter int DMEM_WORDS          = 1024
 );
 
     localparam int CLK_PERIOD = 10;
@@ -27,7 +45,9 @@ module tb_rv32i #(
     rv32i_top #(
         .ENABLE_SILENT_STORE (ENABLE_SILENT_STORE),
         .ENABLE_NARROW_ALU   (ENABLE_NARROW_ALU),
-        .ENABLE_FUSION       (ENABLE_FUSION)
+        .ENABLE_FUSION       (ENABLE_FUSION),
+        .IMEM_WORDS          (IMEM_WORDS),
+        .DMEM_WORDS          (DMEM_WORDS)
     ) dut (
         .clk               (clk),
         .rst_n             (rst_n),
@@ -38,6 +58,36 @@ module tb_rv32i #(
         .cnt_silent_stores (cnt_silent_stores),
         .cnt_narrow_ops    (cnt_narrow_ops),
         .cnt_fused_ops     (cnt_fused_ops)
+    );
+
+    rv32i_assertions #(
+        .ENABLE_SILENT_STORE (ENABLE_SILENT_STORE),
+        .ENABLE_NARROW_ALU   (ENABLE_NARROW_ALU),
+        .ENABLE_FUSION       (ENABLE_FUSION),
+        .IMEM_WORDS          (IMEM_WORDS)
+    ) u_assertions (
+        .clk               (clk),
+        .rst_n             (rst_n),
+        .pc                (dut.pc),
+        .halt_flag         (halt_flag),
+        .cnt_cycles        (cnt_cycles),
+        .cnt_silent_stores (cnt_silent_stores),
+        .cnt_narrow_ops    (cnt_narrow_ops),
+        .cnt_fused_ops     (cnt_fused_ops),
+        .regfile_we        (dut.regfile_we),
+        .dmem_we           (dut.dmem_we),
+        .x0_reg            (dut.u_regfile.regs[0]),
+        .dmem_mem_write    (dut.u_dmem.mem_write),
+        .dmem_addr         (dut.alu_result),
+        .dmem_write_data   (dut.rs2_data),
+        .dmem_read_data    (dut.dmem_read_data),
+        .dmem_eff_we       (dut.u_dmem.eff_we),
+        .silent_store_hit  (dut.silent_store_hit),
+        .narrow_op_hit     (dut.narrow_op_hit),
+        .alu_result        (dut.alu_result),
+        .fused_op          (dut.fused_op),
+        .instr0            (dut.instr0),
+        .instr1            (dut.instr1)
     );
 
     initial begin
@@ -88,7 +138,7 @@ module tb_rv32i #(
     );
         int          word_idx;
         logic [31:0] actual;
-        word_idx = (byte_addr >> 2) & 8'hFF;
+        word_idx = (byte_addr >> 2) & (DMEM_WORDS - 1);
         actual   = dut.u_dmem.mem[word_idx];
         if (actual !== expected) begin
             $display("FAIL [%s]: dmem[0x%08x] (word %0d) mismatch: got 0x%08x, expected 0x%08x",
@@ -178,6 +228,53 @@ module tb_rv32i #(
         check_reg(10, 32'h0000_00FC, "fusion");
     endtask
 
+    task automatic verify_crc32();
+        check_dmem(32'h0000_00FC, 32'h0000_0001, "crc32");
+        check_dmem(32'h0000_0400, 32'h1234_5678, "crc32");
+        check_dmem(32'h0000_043C, 32'h8765_4321, "crc32");
+        check_dmem(32'h0000_0440, 32'h6DA8_204C, "crc32");
+        check_reg(10, 32'h6DA8_204C, "crc32");
+    endtask
+
+    task automatic verify_fir_filter();
+        localparam logic [31:0] FIR_GOLDEN [0:4] = '{
+            32'hD034_F76A, 32'h8FDB_9836, 32'hFC47_31DE, 32'hC228_C226, 32'hA4C4_E74B
+        };
+        check_dmem(32'h0000_00FC, 32'h0000_0001, "fir_filter");
+        for (int i = 0; i < 5; i = i + 1) begin
+            check_dmem(32'h0000_0600 + (i * 4), FIR_GOLDEN[i], "fir_filter");
+        end
+    endtask
+
+    task automatic verify_bsearch();
+        localparam logic [31:0] BS_GOLDEN [0:7] = '{
+            32'h0000_0000, 32'h0000_001F, 32'h0000_000D, 32'h0000_0015,
+            32'hFFFF_FFFF, 32'hFFFF_FFFF, 32'hFFFF_FFFF, 32'h0000_001D
+        };
+        check_dmem(32'h0000_00FC, 32'h0000_0001, "bsearch");
+        for (int i = 0; i < 8; i = i + 1) begin
+            check_dmem(32'h0000_0600 + (i * 4), BS_GOLDEN[i], "bsearch");
+        end
+    endtask
+
+    task automatic verify_sparse_stream();
+        check_dmem(32'h0000_00FC, 32'h0000_0001, "sparse_stream");
+        check_dmem(32'h0000_0400, 32'h0000_03E8, "sparse_stream");
+        check_dmem(32'h0000_0700, 32'h0000_9CA8, "sparse_stream");
+        check_reg(14, 32'h0000_9CA8, "sparse_stream");
+    endtask
+
+    task automatic verify_c_ctrl_loop();
+        localparam logic [31:0] CTRL_GOLDEN [0:5] = '{
+            32'h0000_0578, 32'h0000_0088, 32'hFFFF_FFEA,
+            32'h0000_0001, 32'h6497_2BB6, 32'h0000_00F1
+        };
+        check_dmem(32'h0000_00FC, 32'h0000_0001, "c_ctrl_loop");
+        for (int i = 0; i < 6; i = i + 1) begin
+            check_dmem(32'h0000_0300 + (i * 4), CTRL_GOLDEN[i], "c_ctrl_loop");
+        end
+    endtask
+
     initial begin
         mismatches  = 0;
         wait_cycles = 0;
@@ -207,11 +304,20 @@ module tb_rv32i #(
             $finish;
         end
 
+        // Advance several cycles after halt_flag asserts so post-halt assertions execute
+        repeat (3) @(posedge clk);
+        #1;
+
         case (prog_name)
-            "smoke.hex":  verify_smoke();
-            "fib.hex":    verify_fib();
-            "sort.hex":   verify_sort();
-            "fusion.hex": verify_fusion();
+            "smoke.hex":         verify_smoke();
+            "fib.hex":           verify_fib();
+            "sort.hex":          verify_sort();
+            "fusion.hex":        verify_fusion();
+            "crc32.hex":         verify_crc32();
+            "fir_filter.hex":    verify_fir_filter();
+            "bsearch.hex":       verify_bsearch();
+            "sparse_stream.hex": verify_sparse_stream();
+            "c_ctrl_loop.hex":   verify_c_ctrl_loop();
             default: begin
                 $display("FAIL: Unknown benchmark program '%s'", prog_name);
                 mismatches = mismatches + 1;

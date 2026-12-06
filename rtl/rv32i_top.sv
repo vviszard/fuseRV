@@ -4,7 +4,9 @@ module rv32i_top #(
     parameter bit    ENABLE_SILENT_STORE = 1'b0,
     parameter bit    ENABLE_NARROW_ALU   = 1'b0,
     parameter bit    ENABLE_FUSION       = 1'b0,
-    parameter string IMEM_INIT_FILE      = ""
+    parameter string IMEM_INIT_FILE      = "",
+    parameter int    IMEM_WORDS          = 1024,
+    parameter int    DMEM_WORDS          = 1024
 ) (
     input  logic        clk,
     input  logic        rst_n,            // Active-low synchronous reset
@@ -21,8 +23,10 @@ module rv32i_top #(
     output logic [31:0] cnt_fused_ops
 );
 
-    localparam logic [31:0] HALT_ADDR = 32'h0000_00FC;
-    localparam logic [31:0] HALT_DATA = 32'h0000_0001;
+    localparam logic [31:0]            HALT_ADDR      = 32'h0000_00FC;
+    localparam logic [31:0]            HALT_DATA      = 32'h0000_0001;
+    localparam int                     IMEM_ADDR_W    = $clog2(IMEM_WORDS);
+    localparam logic [IMEM_ADDR_W-1:0] IMEM_LAST_WORD = IMEM_ADDR_W'(IMEM_WORDS - 1);
 
     // PC & Instruction Fetch Signals
     logic [31:0] pc;
@@ -83,7 +87,8 @@ module rv32i_top #(
     // Instruction Memory
     imem #(
         .ENABLE_FUSION  (ENABLE_FUSION),
-        .IMEM_INIT_FILE (IMEM_INIT_FILE)
+        .IMEM_INIT_FILE (IMEM_INIT_FILE),
+        .IMEM_WORDS     (IMEM_WORDS)
     ) u_imem (
         .pc     (pc),
         .instr0 (instr0),
@@ -96,7 +101,7 @@ module rv32i_top #(
     ) u_control_unit (
         .instr0       (instr0),
         .instr1       (instr1),
-        .is_last_word (pc[9:2] == 8'hFF),
+        .is_last_word (pc[IMEM_ADDR_W+1:2] == IMEM_LAST_WORD),
         .br_eq        (br_eq),
         .br_lt        (br_lt),
         .br_ltu       (br_ltu),
@@ -175,7 +180,8 @@ module rv32i_top #(
 
     // Data Memory
     dmem #(
-        .ENABLE_SILENT_STORE (ENABLE_SILENT_STORE)
+        .ENABLE_SILENT_STORE (ENABLE_SILENT_STORE),
+        .DMEM_WORDS          (DMEM_WORDS)
     ) u_dmem (
         .clk              (clk),
         .mem_write        (dmem_we),

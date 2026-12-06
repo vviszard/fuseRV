@@ -1,0 +1,23 @@
+# Vivado / xsim temporary build, elaboration, and waveform artifacts
+.Xil/
+xsim.dir/
+*.wdb
+*.pb
+*.jou
+*.backup.*
+vivado_featurestore.json
+clockInfo.txt
+
+# Root simulation scratch logs (keep named simulation logs under sim_work/)
+/xvlog.log
+/xelab.log
+/xsim.log
+sim_work/xvlog.log
+sim_work/xelab.log
+sim_work/xsim.log
+
+# Python / OS scratch
+__pycache__/
+*.tmp
+.DS_Store
+Thumbs.db

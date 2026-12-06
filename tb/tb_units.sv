@@ -566,11 +566,13 @@ module tb_units;
         expect_eq1(alu_nw_hit, 1'b0, "alu_nw1_sll_no_hit");
 
         // Test Macro-Op Fusion (imem dual fetch + control_unit detector edge cases)
-        u_imem_base.mem[0]   = 32'h1234_52B7; // LUI x5, 0x12345
-        u_imem_base.mem[1]   = 32'h6782_8293; // ADDI x5, x5, 0x678
-        u_imem_fus.mem[0]    = 32'h1234_52B7;
-        u_imem_fus.mem[1]    = 32'h6782_8293;
-        u_imem_fus.mem[255]  = 32'h1234_52B7;
+        u_imem_base.mem[0]    = 32'h1234_52B7; // LUI x5, 0x12345
+        u_imem_base.mem[1]    = 32'h6782_8293; // ADDI x5, x5, 0x678
+        u_imem_fus.mem[0]     = 32'h1234_52B7;
+        u_imem_fus.mem[1]     = 32'h6782_8293;
+        u_imem_fus.mem[255]   = 32'h1234_52B7;
+        u_imem_fus.mem[256]   = 32'h6782_8293;
+        u_imem_fus.mem[1023]  = 32'h1234_52B7;
         im_pc = 32'h0000_0000;
         #1;
         expect_eq32(im0_i0, 32'h1234_52B7, "imem0_i0");
@@ -578,8 +580,14 @@ module tb_units;
         expect_eq32(im1_i0, 32'h1234_52B7, "imem1_i0");
         expect_eq32(im1_i1, 32'h6782_8293, "imem1_i1_dual");
 
-        // Last IMEM word pc[9:2] == 8'hFF must clamp instr1 to NOP (never wrap to mem[0])
+        // With 4 KB IMEM (1024 words), word 255 (0x03FC) must fetch word 256 without clamping
         im_pc = 32'h0000_03FC;
+        #1;
+        expect_eq32(im1_i0, 32'h1234_52B7, "imem1_w255_i0");
+        expect_eq32(im1_i1, 32'h6782_8293, "imem1_w255_i1_4kb");
+
+        // Last IMEM word (index 1023, 0x0FFC) must clamp instr1 to NOP (never wrap to mem[0])
+        im_pc = 32'h0000_0FFC;
         #1;
         expect_eq32(im1_i0, 32'h1234_52B7, "imem1_last_i0");
         expect_eq32(im1_i1, 32'h0000_0013, "imem1_last_clamped_nop");

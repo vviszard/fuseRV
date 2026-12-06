@@ -1,0 +1,41 @@
+#-----------------------------------------------------------
+# xsim v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sun Dec  6 12:38:53 2026
+# Process ID         : 17552
+# Current directory  : D:/rv32i/rv32i_project
+# Command line       : xsim.exe -log D:\rv32i\rv32i_project\sim_work/xsim_saif_all_combined_c_ctrl_loop.log -mode tcl -source {xsim.dir/snap_saif_all_combined/xsim_script.tcl}
+# Log file           : D:/rv32i/rv32i_project/sim_work/xsim_saif_all_combined_c_ctrl_loop.log
+# Journal file       : D:/rv32i/rv32i_project\xsim.jou
+# Running On         : LAPTOP-2D2QGQCP
+# Platform           : Windows 10
+# Operating System   : 19045
+# Processor Detail   : AMD Ryzen 3 3250U with Radeon Graphics         
+# CPU Frequency      : 2595 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 4
+# Host memory        : 10677 MB
+# Swap memory        : 5637 MB
+# Total Virtual      : 16314 MB
+# Available Virtual  : 6339 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_saif_all_combined/xsim_script.tcl
+# xsim {snap_saif_all_combined} -testplusarg HEX=D:/rv32i/rv32i_project/programs/c_ctrl_loop.hex -autoloadwcfg -tclbatch {scripts/dump_saif.tcl}
+Time resolution is 1 ps
+source scripts/dump_saif.tcl
+## if {![info exists ::env(SAIF_OUT)] || $::env(SAIF_OUT) eq ""} {
+##     puts "MISSING_SAIF_OUT_ENV"
+##     exit 1
+## }
+## set saif_file $::env(SAIF_OUT)
+## file mkdir [file dirname $saif_file]
+## open_saif $saif_file
+## log_saif [get_objects -r /tb_rv32i/dut/*]
+## run all
+PASS [c_ctrl_loop.hex] (SS=1 NW=1 FUS=1) | cnt_cycles=772 | cnt_silent_stores=2 | cnt_narrow_ops=505 | cnt_fused_ops=1
+$finish called at time : 7766 ns : File "D:/rv32i/rv32i_project/tb/tb_rv32i.sv" Line 353
+## close_saif
+## quit
+INFO: [Common 17-206] Exiting xsim at Sun Dec  6 12:38:57 2026...

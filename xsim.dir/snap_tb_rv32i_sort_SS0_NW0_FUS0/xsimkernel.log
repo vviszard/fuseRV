@@ -1,7 +1,0 @@
-Running: xsim.dir/snap_tb_rv32i_sort_SS0_NW0_FUS0/xsimk.exe -wdb D:\rv32i\rv32i_project\sim_work\snap_tb_rv32i_sort_SS0_NW0_FUS0.wdb -runall -simmode gui -testplusarg HEX=D:/rv32i/rv32i_project/programs/sort.hex -simrunnum 0 -socket 53442
-Design successfully loaded
-Design Loading Memory Usage: 26572 KB (Peak: 26572 KB)
-Design Loading CPU Usage: 468 ms
-Simulation completed
-Simulation Memory Usage: 28104 KB (Peak: 28104 KB)
-Simulation CPU Usage: 562 ms
